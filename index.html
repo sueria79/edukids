@@ -5,9 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A-Z Matching Game</title>
+<title>A-Z Picture Matching Game</title>
 
 <style>
+
+/* =========================================================
+   BASIC
+========================================================= */
 
 * {
     box-sizing: border-box;
@@ -25,114 +29,144 @@ body {
 
     background:
         radial-gradient(
-            circle at 20% 20%,
-            #252525 0%,
-            #111111 45%,
+            circle at top,
+            #292929 0%,
+            #111111 48%,
             #000000 100%
         );
 
+    color: white;
+
     display: flex;
     justify-content: center;
+    align-items: center;
 
-    padding: 20px;
-
-    color: #ffffff;
+    padding: 15px;
 }
 
-/* ================================
-   GAME CONTAINER
-================================ */
+
+/* =========================================================
+   MAIN PANEL
+========================================================= */
 
 .game {
+    width: min(1050px, 100%);
 
-    width: min(1100px, 100%);
+    min-height: 700px;
 
-    background: rgba(255,255,255,.96);
+    background:
+        linear-gradient(
+            145deg,
+            #191919,
+            #252525
+        );
+
+    border: 2px solid #3b3b3b;
 
     border-radius: 35px;
 
     padding: 25px;
 
     box-shadow:
-        0 20px 60px rgba(60,50,100,.22);
+        0 25px 70px rgba(0,0,0,.65);
 
     position: relative;
 
     overflow: hidden;
 }
 
-/* ================================
-   HEADER
-================================ */
 
-header {
-    text-align: center;
-}
+/* =========================================================
+   DECORATIVE LIGHTS
+========================================================= */
 
-h1 {
-
-    margin: 0;
-
-    font-size:
-        clamp(32px, 6vw, 58px);
-
-    color: #6652b5;
-
-    text-shadow:
-        3px 3px #eee8ff;
-}
-
-.subtitle {
-
-    font-size: 18px;
-
-    color: #777;
-
-    margin-top: 5px;
-}
-
-/* ================================
-   SOUND BUTTON
-================================ */
-
-.sound-btn {
+.game::before {
+    content: "";
 
     position: absolute;
 
-    top: 22px;
-    right: 22px;
-
-    border: none;
-
-    width: 48px;
-    height: 48px;
+    width: 220px;
+    height: 220px;
 
     border-radius: 50%;
 
-    background: white;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,105,180,.16),
+            transparent 70%
+        );
 
-    box-shadow:
-        0 5px 15px rgba(0,0,0,.12);
+    top: -100px;
+    left: -80px;
 
-    font-size: 23px;
-
-    cursor: pointer;
-
-    transition: .2s;
+    pointer-events: none;
 }
 
-.sound-btn:hover {
+.game::after {
+    content: "";
 
-    transform: scale(1.1);
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(80,190,255,.13),
+            transparent 70%
+        );
+
+    bottom: -120px;
+    right: -100px;
+
+    pointer-events: none;
 }
 
-/* ================================
-   TOP BAR
-================================ */
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+h1 {
+    margin: 0;
+
+    font-size:
+        clamp(30px, 6vw, 56px);
+
+    letter-spacing: 2px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 4px 15px rgba(255,255,255,.15);
+}
+
+.subtitle {
+    margin-top: 5px;
+
+    color: #bcbcbc;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   TOP INFORMATION
+========================================================= */
 
 .topbar {
-
-    margin: 20px 0;
 
     display: flex;
 
@@ -140,268 +174,379 @@ h1 {
 
     flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 10px;
+
+    margin: 18px 0;
 }
 
 .info {
 
-    background: white;
-
     padding:
-        10px 18px;
+        9px 17px;
 
     border-radius: 20px;
 
-    box-shadow:
-        0 5px 15px rgba(0,0,0,.08);
+    background:
+        #303030;
+
+    border:
+        1px solid #444;
 
     font-weight: bold;
+
+    font-size: 15px;
 }
 
 .score {
-    color: #ff8b00;
-}
-
-.matches {
-    color: #5a9b65;
+    color: #ffd84d;
 }
 
 .progress {
-    color: #6652b5;
+    color: #66e5ff;
 }
 
-/* ================================
-   INSTRUCTIONS
-================================ */
+.sound {
 
-.instructions {
+    position: absolute;
+
+    right: 22px;
+    top: 22px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #333;
+
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.4);
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   QUESTION AREA
+========================================================= */
+
+.question-area {
 
     text-align: center;
 
-    font-size: 20px;
+    margin-top: 10px;
 
-    color: #666;
+    position: relative;
 
-    margin-bottom: 10px;
+    z-index: 2;
 }
 
-.selected-info {
+.question-text {
+
+    color: #bdbdbd;
+
+    font-size: 19px;
+
+    margin-bottom: 3px;
+}
+
+.big-letter {
+
+    font-size:
+        clamp(105px, 18vw, 190px);
+
+    line-height: .95;
+
+    font-weight: 900;
+
+    color: #ff6fa5;
+
+    text-shadow:
+        0 8px 25px rgba(255,70,140,.22);
+
+    margin: 0;
+}
+
+.question-word {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: white;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   CHOICE AREA
+========================================================= */
+
+.choice-title {
 
     text-align: center;
 
-    min-height: 42px;
+    color: #aaa;
+
+    margin:
+        18px 0 12px;
+
+    font-size: 17px;
+}
+
+.choices {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   CHOICE CARD
+========================================================= */
+
+.choice {
+
+    min-height: 220px;
+
+    border: 3px solid transparent;
+
+    border-radius: 27px;
+
+    cursor: pointer;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        filter .2s;
+}
+
+.choice:nth-child(1) {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff789d,
+            #ffb36b
+        );
+
+    box-shadow:
+        0 9px 0 #bd506d;
+}
+
+.choice:nth-child(2) {
+
+    background:
+        linear-gradient(
+            145deg,
+            #65cfff,
+            #8f8aff
+        );
+
+    box-shadow:
+        0 9px 0 #4d62b8;
+}
+
+.choice:nth-child(3) {
+
+    background:
+        linear-gradient(
+            145deg,
+            #75e0a5,
+            #c4e96d
+        );
+
+    box-shadow:
+        0 9px 0 #559b70;
+}
+
+.choice:nth-child(4) {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffc857,
+            #ff8c69
+        );
+
+    box-shadow:
+        0 9px 0 #c46b48;
+}
+
+.choice:hover {
+
+    transform:
+        translateY(-7px)
+        scale(1.02);
+
+    filter:
+        brightness(1.08);
+}
+
+.choice:active {
+
+    transform:
+        translateY(4px);
+}
+
+
+/* =========================================================
+   CHOICE NUMBER
+========================================================= */
+
+.choice-number {
+
+    position: absolute;
+
+    top: 9px;
+    left: 11px;
+
+    width: 31px;
+    height: 31px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,0,0,.22);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 900;
+
+    color: white;
+}
+
+
+/* =========================================================
+   SVG IMAGE
+========================================================= */
+
+.choice svg {
+
+    width: 135px;
+    height: 135px;
+
+    filter:
+        drop-shadow(
+            0 7px 7px
+            rgba(0,0,0,.18)
+        );
+
+    transition:
+        transform .2s;
+}
+
+.choice:hover svg {
+
+    transform:
+        scale(1.08)
+        rotate(-2deg);
+}
+
+
+/* =========================================================
+   WORD
+========================================================= */
+
+.choice-word {
+
+    margin-top: 5px;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        0 2px 4px rgba(0,0,0,.25);
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.feedback {
+
+    text-align: center;
+
+    min-height: 55px;
+
+    margin-top: 18px;
 
     font-size: 24px;
 
     font-weight: bold;
 
-    color: #ff6688;
-
-    margin-bottom: 12px;
-}
-
-/* ================================
-   MATCHING AREA
-================================ */
-
-.matching-area {
-
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    gap: 25px;
-}
-
-.column-title {
-
-    text-align: center;
-
-    font-size: 23px;
-
-    font-weight: bold;
-
-    margin-bottom: 12px;
-
-    color: #6652b5;
-}
-
-.cards {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 12px;
-}
-
-/* ================================
-   CARDS
-================================ */
-
-.letter-card,
-.picture-card {
-
-    border: none;
-
-    border-radius: 22px;
-
-    min-height: 120px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #ffffff,
-            #f4f0ff
-        );
-
-    box-shadow:
-        0 7px 0 #d9d3ee,
-        0 10px 20px rgba(60,50,100,.10);
-
-    cursor: pointer;
-
-    transition:
-        transform .2s,
-        box-shadow .2s;
-
     position: relative;
 
-    overflow: hidden;
+    z-index: 4;
 }
 
-.letter-card:hover,
-.picture-card:hover {
+.correct {
 
-    transform:
-        translateY(-5px)
-        rotate(-1deg);
-
-    box-shadow:
-        0 12px 0 #d9d3ee,
-        0 15px 25px rgba(60,50,100,.14);
-}
-
-.letter-card:active,
-.picture-card:active {
-
-    transform:
-        translateY(3px);
-}
-
-.letter {
-
-    font-size: 65px;
-
-    font-weight: 900;
-
-    color: #ff6b8a;
-
-    text-shadow:
-        3px 3px #ffd8e2;
-}
-
-.picture-card {
-
-    padding: 8px;
-}
-
-.picture-card svg {
-
-    width: 80px;
-
-    height: 80px;
-}
-
-.word {
-
-    font-size: 14px;
-
-    font-weight: bold;
-
-    color: #666;
-}
-
-/* ================================
-   SELECTED CARD
-================================ */
-
-.selected {
-
-    transform:
-        scale(1.07) !important;
-
-    background:
-        linear-gradient(
-            145deg,
-            #fff1a8,
-            #fffbe1
-        );
-
-    box-shadow:
-        0 8px 0 #e5c94c,
-        0 15px 25px rgba(230,190,50,.25);
-}
-
-/* ================================
-   MATCHED CARD
-================================ */
-
-.matched {
-
-    opacity: .35;
-
-    cursor: default;
-
-    pointer-events: none;
-
-    transform:
-        scale(.96);
-}
-
-/* ================================
-   SUCCESS
-================================ */
-
-.match-success {
+    color: #7dffad;
 
     animation:
-        matchSuccess .65s ease;
+        pop .45s ease;
 }
 
-@keyframes matchSuccess {
+.wrong {
+
+    color: #ff7d9d;
+
+    animation:
+        shake .4s ease;
+}
+
+@keyframes pop {
 
     0% {
-        transform: scale(1);
+        transform: scale(.7);
     }
 
-    35% {
-        transform:
-            scale(1.15)
-            rotate(3deg);
-    }
-
-    70% {
-        transform:
-            scale(.98)
-            rotate(-2deg);
+    60% {
+        transform: scale(1.15);
     }
 
     100% {
         transform: scale(1);
     }
-}
-
-/* ================================
-   WRONG
-================================ */
-
-.match-wrong {
-
-    animation:
-        shake .45s ease;
 }
 
 @keyframes shake {
@@ -411,172 +556,64 @@ h1 {
     }
 
     25% {
-        transform:
-            translateX(-9px);
+        transform: translateX(-10px);
     }
 
     75% {
-        transform:
-            translateX(9px);
+        transform: translateX(10px);
     }
 }
 
-/* ================================
-   MESSAGE
-================================ */
 
-.message {
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
 
-    min-height: 48px;
+.next-btn {
 
-    text-align: center;
-
-    font-size: 23px;
-
-    font-weight: bold;
+    display: none;
 
     margin:
-        20px 0 5px;
-}
-
-/* ================================
-   RESET BUTTON
-================================ */
-
-.reset-btn {
-
-    display: block;
-
-    margin:
-        15px auto 0;
+        8px auto 0;
 
     border: none;
 
     border-radius: 25px;
 
     padding:
-        13px 28px;
+        13px 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff6fa5,
+            #8d7cff
+        );
+
+    color: white;
 
     font-size: 18px;
 
     font-weight: bold;
 
-    color: white;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ff7198,
-            #8f78e8
-        );
+    cursor: pointer;
 
     box-shadow:
-        0 6px 0 #6654b5;
-
-    cursor: pointer;
+        0 6px 0 #51479d;
 
     transition: .2s;
 }
 
-.reset-btn:hover {
+.next-btn:hover {
 
     transform:
         translateY(-3px);
 }
 
-/* ================================
-   STAR POPUP
-================================ */
 
-.star-popup {
-
-    position: fixed;
-
-    font-size: 42px;
-
-    pointer-events: none;
-
-    z-index: 9999;
-
-    animation:
-        starFloat 1s ease forwards;
-}
-
-@keyframes starFloat {
-
-    0% {
-
-        transform:
-            translateY(0)
-            scale(.5);
-
-        opacity: 0;
-    }
-
-    30% {
-
-        transform:
-            translateY(-25px)
-            scale(1.2);
-
-        opacity: 1;
-    }
-
-    100% {
-
-        transform:
-            translateY(-120px)
-            scale(.8);
-
-        opacity: 0;
-    }
-}
-
-/* ================================
-   CONFETTI
-================================ */
-
-.confetti {
-
-    position: fixed;
-
-    width: 10px;
-    height: 16px;
-
-    top: -20px;
-
-    z-index: 9998;
-
-    pointer-events: none;
-
-    animation:
-        confettiFall 2.5s linear forwards;
-}
-
-@keyframes confettiFall {
-
-    0% {
-
-        transform:
-            translateY(0)
-            rotate(0deg);
-
-        opacity: 1;
-    }
-
-    100% {
-
-        transform:
-            translateY(110vh)
-            rotate(720deg);
-
-        opacity: 0;
-    }
-}
-
-/* ================================
+/* =========================================================
    WIN SCREEN
-================================ */
+========================================================= */
 
 .win-screen {
 
@@ -584,13 +621,12 @@ h1 {
 
     text-align: center;
 
-    padding:
-        45px 15px;
+    padding: 50px 15px;
 }
 
 .trophy {
 
-    font-size: 100px;
+    font-size: 105px;
 
     animation:
         bounce 1s infinite alternate;
@@ -611,120 +647,194 @@ h1 {
 
 .win-screen h2 {
 
-    color: #6652b5;
+    font-size: 45px;
 
-    font-size: 42px;
+    margin: 10px 0;
 
-    margin:
-        10px 0;
+    color: #ffd84d;
 }
 
-.final-score {
+.win-screen p {
 
-    font-size: 25px;
+    font-size: 22px;
 
-    margin:
-        15px;
+    color: #ddd;
 }
 
-/* ================================
+.restart {
+
+    border: none;
+
+    border-radius: 25px;
+
+    padding:
+        14px 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff6fa5,
+            #8d7cff
+        );
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 0 #51479d;
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+.confetti {
+
+    position: fixed;
+
+    top: -20px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    animation:
+        fall 3s linear forwards;
+}
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
    MOBILE
-================================ */
+========================================================= */
 
-@media (max-width: 750px) {
+@media (max-width: 850px) {
+
+    .choices {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 14px;
+    }
+
+    .choice {
+
+        min-height: 190px;
+    }
+
+    .choice svg {
+
+        width: 110px;
+        height: 110px;
+    }
+
+}
+
+@media (max-width: 500px) {
 
     body {
-        padding: 10px;
+        padding: 7px;
     }
 
     .game {
 
-        padding: 15px;
+        padding: 16px;
 
         border-radius: 25px;
     }
 
-    .sound-btn {
-
-        top: 12px;
-        right: 12px;
+    .sound {
 
         width: 42px;
         height: 42px;
 
-        font-size: 19px;
+        right: 13px;
+        top: 13px;
     }
 
-    .matching-area {
+    h1 {
 
-        grid-template-columns:
-            1fr;
-
-        gap: 25px;
+        padding-right: 35px;
     }
 
-    .cards {
+    .big-letter {
 
-        grid-template-columns:
-            repeat(4, 1fr);
+        font-size: 120px;
+    }
+
+    .question-word {
+
+        font-size: 21px;
+    }
+
+    .choice {
+
+        min-height: 165px;
+
+        border-radius: 21px;
+    }
+
+    .choice svg {
+
+        width: 88px;
+        height: 88px;
+    }
+
+    .choice-word {
+
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .choices {
 
         gap: 9px;
     }
 
-    .letter-card,
-    .picture-card {
+    .choice {
 
-        min-height: 95px;
+        min-height: 145px;
 
-        border-radius: 17px;
+        padding: 6px;
     }
 
-    .letter {
+    .choice svg {
 
-        font-size: 48px;
+        width: 75px;
+        height: 75px;
     }
 
-    .picture-card svg {
+    .choice-word {
 
-        width: 58px;
-        height: 58px;
+        font-size: 13px;
     }
 
-    .word {
-
-        font-size: 11px;
-    }
-
-    .instructions {
-
-        font-size: 17px;
-    }
-}
-
-@media (max-width: 430px) {
-
-    .cards {
-
-        grid-template-columns:
-            repeat(3, 1fr);
-    }
-
-    .letter-card,
-    .picture-card {
-
-        min-height: 100px;
-    }
-
-    .letter {
-
-        font-size: 45px;
-    }
-
-    .picture-card svg {
-
-        width: 60px;
-        height: 60px;
-    }
 }
 
 </style>
@@ -735,13 +845,10 @@ h1 {
 
 <div class="game">
 
-<!-- SOUND -->
-
 <button
- class="sound-btn"
- id="soundBtn"
- onclick="toggleSound()"
- title="Sound">
+ class="sound"
+ id="soundButton"
+ onclick="toggleSound()">
 
 ```
 🔊
@@ -753,124 +860,101 @@ h1 {
 
 ```
 <h1>
-    🌈 A-Z MATCHING GAME 🌈
+    🌈 A-Z MATCHING GAME
 </h1>
 
 <div class="subtitle">
-    Match the letter with the correct picture!
+    Learn • Match • Have Fun!
 </div>
 ```
 
 </header>
-
-<!-- SCORE -->
 
 <div class="topbar">
 
 ```
 <div class="info score">
     ⭐ Score:
-    <span id="score">0</span>
-</div>
-
-<div class="info matches">
-    🧩 Matches:
-    <span id="matchCount">0</span>
-    / 26
+    <span id="score">
+        0
+    </span>
 </div>
 
 <div class="info progress">
-    🎯 Progress:
-    <span id="progress">0%</span>
+    🔤 Letter:
+    <span id="letterProgress">
+        A
+    </span>
+    / Z
 </div>
 ```
 
 </div>
 
-<div class="instructions">
+<div id="gameScreen">
+
+<section class="question-area">
 
 ```
-👆 Click a letter,
-then click its matching picture.
+<div class="question-text">
+
+    Find the picture for
+
+</div>
+
+<div
+    class="big-letter"
+    id="bigLetter">
+
+    A
+
+</div>
+
+<div
+    class="question-word"
+    id="questionWord">
+
+    A is for...
+
+</div>
+```
+
+</section>
+
+<div class="choice-title">
+
+```
+👆 Choose the correct picture
 ```
 
 </div>
 
 <div
-    class="selected-info"
-    id="selectedInfo">
-
-```
-Choose a letter! 🔤
-```
-
-</div>
-
-<div id="gameArea">
-
-<div class="matching-area">
-
-<!-- LETTERS -->
-
-<div>
-
-```
-<div class="column-title">
-
-    🔤 LETTERS
+    class="choices"
+    id="choices">
 
 </div>
 
 <div
-    class="cards"
-    id="letterCards">
-
-</div>
-```
-
-</div>
-
-<!-- PICTURES -->
-
-<div>
-
-```
-<div class="column-title">
-
-    🖼️ PICTURES
-
-</div>
-
-<div
-    class="cards"
-    id="pictureCards">
-
-</div>
-```
-
-</div>
-
-</div>
-
-<div
-    class="message"
-    id="message">
+    class="feedback"
+    id="feedback">
 
 </div>
 
 <button
- class="reset-btn"
- onclick="restartGame()">
+ class="next-btn"
+ id="nextButton"
+ onclick="nextQuestion()">
 
 ```
-🔄 Restart Game
+Next Letter ➜
 ```
 
 </button>
 
 </div>
 
-<!-- WIN SCREEN -->
+<!-- WIN -->
 
 <div
     class="win-screen"
@@ -885,21 +969,19 @@ Choose a letter! 🔤
     AMAZING! 🎉
 </h2>
 
-<div class="final-score">
+<p>
+    You completed A to Z!
+</p>
 
-    You matched all A-Z! ⭐
-
-    <br>
-
-    Score:
-    <strong>
-        <span id="finalScore">0</span>
+<p>
+    ⭐ Final Score:
+    <strong id="finalScore">
+        0
     </strong>
-
-</div>
+</p>
 
 <button
-    class="reset-btn"
+    class="restart"
     onclick="restartGame()">
 
     🔄 Play Again
@@ -913,1528 +995,1618 @@ Choose a letter! 🔤
 
 <script>
 
-/* ==========================================================
-   A-Z DATA
-========================================================== */
+/* =========================================================
+   GAME DATA
+========================================================= */
 
-const items = [
+const questions = [
 
-    {letter:"A", word:"Apple"},
-    {letter:"B", word:"Banana"},
-    {letter:"C", word:"Cat"},
-    {letter:"D", word:"Dog"},
-    {letter:"E", word:"Elephant"},
-    {letter:"F", word:"Fish"},
-    {letter:"G", word:"Giraffe"},
-    {letter:"H", word:"House"},
-    {letter:"I", word:"Ice Cream"},
-    {letter:"J", word:"Juice"},
-    {letter:"K", word:"Kite"},
-    {letter:"L", word:"Lion"},
-    {letter:"M", word:"Monkey"},
-    {letter:"N", word:"Nut"},
-    {letter:"O", word:"Orange"},
-    {letter:"P", word:"Panda"},
-    {letter:"Q", word:"Queen"},
-    {letter:"R", word:"Rainbow"},
-    {letter:"S", word:"Sun"},
-    {letter:"T", word:"Tiger"},
-    {letter:"U", word:"Umbrella"},
-    {letter:"V", word:"Violin"},
-    {letter:"W", word:"Watermelon"},
-    {letter:"X", word:"Xylophone"},
-    {letter:"Y", word:"Yarn"},
-    {letter:"Z", word:"Zebra"}
+    {
+        letter: "A",
+        word: "Apple",
+        emoji: "🍎"
+    },
+
+    {
+        letter: "B",
+        word: "Banana",
+        emoji: "🍌"
+    },
+
+    {
+        letter: "C",
+        word: "Cat",
+        emoji: "🐱"
+    },
+
+    {
+        letter: "D",
+        word: "Dog",
+        emoji: "🐶"
+    },
+
+    {
+        letter: "E",
+        word: "Elephant",
+        emoji: "🐘"
+    },
+
+    {
+        letter: "F",
+        word: "Fish",
+        emoji: "🐟"
+    },
+
+    {
+        letter: "G",
+        word: "Giraffe",
+        emoji: "🦒"
+    },
+
+    {
+        letter: "H",
+        word: "House",
+        emoji: "🏠"
+    },
+
+    {
+        letter: "I",
+        word: "Ice Cream",
+        emoji: "🍦"
+    },
+
+    {
+        letter: "J",
+        word: "Juice",
+        emoji: "🧃"
+    },
+
+    {
+        letter: "K",
+        word: "Kite",
+        emoji: "🪁"
+    },
+
+    {
+        letter: "L",
+        word: "Lion",
+        emoji: "🦁"
+    },
+
+    {
+        letter: "M",
+        word: "Monkey",
+        emoji: "🐵"
+    },
+
+    {
+        letter: "N",
+        word: "Nut",
+        emoji: "🥜"
+    },
+
+    {
+        letter: "O",
+        word: "Orange",
+        emoji: "🍊"
+    },
+
+    {
+        letter: "P",
+        word: "Panda",
+        emoji: "🐼"
+    },
+
+    {
+        letter: "Q",
+        word: "Queen",
+        emoji: "👑"
+    },
+
+    {
+        letter: "R",
+        word: "Rainbow",
+        emoji: "🌈"
+    },
+
+    {
+        letter: "S",
+        word: "Sun",
+        emoji: "☀️"
+    },
+
+    {
+        letter: "T",
+        word: "Tiger",
+        emoji: "🐯"
+    },
+
+    {
+        letter: "U",
+        word: "Umbrella",
+        emoji: "☂️"
+    },
+
+    {
+        letter: "V",
+        word: "Violin",
+        emoji: "🎻"
+    },
+
+    {
+        letter: "W",
+        word: "Watermelon",
+        emoji: "🍉"
+    },
+
+    {
+        letter: "X",
+        word: "Xylophone",
+        emoji: "🎵"
+    },
+
+    {
+        letter: "Y",
+        word: "Yarn",
+        emoji: "🧶"
+    },
+
+    {
+        letter: "Z",
+        word: "Zebra",
+        emoji: "🦓"
+    }
 
 ];
 
 
-/* ==========================================================
+/* =========================================================
    GAME VARIABLES
-========================================================== */
+========================================================= */
 
-let selectedLetter = null;
+let currentIndex = 0;
 
 let score = 0;
 
-let matchCount = 0;
+let answered = false;
 
 let soundOn = true;
 
 
-/* ==========================================================
-   SOUND TOGGLE
-========================================================== */
-
-function toggleSound() {
-
-    soundOn = !soundOn;
-
-    const button =
-        document.getElementById("soundBtn");
-
-    button.textContent =
-        soundOn ? "🔊" : "🔇";
-
-    if (soundOn) {
-
-        speak("Sound on");
-
-    }
-
-}
-
-
-/* ==========================================================
-   SPEECH
-========================================================== */
-
-function speak(text) {
-
-    if (!soundOn) return;
-
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const voice =
-        new SpeechSynthesisUtterance(text);
-
-    voice.lang = "en-US";
-
-    voice.rate = 0.75;
-
-    voice.pitch = 1.15;
-
-    window.speechSynthesis.speak(voice);
-
-}
-
-
-/* ==========================================================
+/* =========================================================
    SHUFFLE
-========================================================== */
+========================================================= */
 
 function shuffle(array) {
 
     return array.sort(
-        () => Math.random() - 0.5
+        () => Math.random() - .5
     );
 
 }
 
 
-/* ==========================================================
-   SVG ILLUSTRATIONS
-========================================================== */
+/* =========================================================
+   SVG ILLUSTRATION
+========================================================= */
 
-function svgFor(word) {
+function createPicture(item) {
 
-    const shadow = `
+    const colors = {
+
+        Apple: "#ff5364",
+
+        Banana: "#ffd83d",
+
+        Cat: "#f4a261",
+
+        Dog: "#c78a55",
+
+        Elephant: "#9eb8c8",
+
+        Fish: "#5bc5e8",
+
+        Giraffe: "#f4c95d",
+
+        House: "#ff8585",
+
+        "Ice Cream": "#ff9cc4",
+
+        Juice: "#ffad42",
+
+        Kite: "#ff7190",
+
+        Lion: "#d88b3d",
+
+        Monkey: "#99633e",
+
+        Nut: "#b77a42",
+
+        Orange: "#ff982d",
+
+        Panda: "#ffffff",
+
+        Queen: "#ffd83d",
+
+        Rainbow: "#ff6b75",
+
+        Sun: "#ffd83d",
+
+        Tiger: "#ffae3d",
+
+        Umbrella: "#ff7090",
+
+        Violin: "#a9623a",
+
+        Watermelon: "#ff6868",
+
+        Xylophone: "#ff6b6b",
+
+        Yarn: "#bd82ff",
+
+        Zebra: "#ffffff"
+
+    };
+
+
+    const main =
+        colors[item.word] ||
+        "#ff9ac2";
+
+
+    return `
+
+    <svg
+        viewBox="0 0 160 150"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <!-- soft shadow -->
+
         <ellipse
-            cx="60"
-            cy="108"
-            rx="32"
-            ry="5"
+            cx="80"
+            cy="135"
+            rx="45"
+            ry="7"
             fill="#000"
-            opacity=".08"/>
-    `;
-
-    switch(word) {
-
-        case "Apple":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M60 29 Q58 15 68 8"
-                    stroke="#5b9d4a"
-                    stroke-width="7"
-                    fill="none"
-                    stroke-linecap="round"/>
-
-                <ellipse
-                    cx="77"
-                    cy="15"
-                    rx="14"
-                    ry="7"
-                    fill="#79c95b"
-                    transform="rotate(-25 77 15)"/>
-
-                <path
-                    d="M60 34
-                       C25 20 18 53 27 79
-                       C35 104 56 108 60 108
-                       C64 108 86 104 94 79
-                       C102 53 95 20 60 34Z"
-                    fill="#ff5d65"/>
-
-                <path
-                    d="M40 49 Q47 42 53 44"
-                    stroke="#ff9a9f"
-                    stroke-width="6"
-                    fill="none"
-                    stroke-linecap="round"/>
-
-            </svg>`;
-
-        case "Banana":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M27 29
-                       Q40 91 88 95
-                       Q104 95 103 80
-                       Q76 83 57 63
-                       Q44 49 42 25Z"
-                    fill="#ffd83d"/>
-
-                <path
-                    d="M42 29 Q43 78 91 86"
-                    stroke="#f2b900"
-                    stroke-width="6"
-                    fill="none"/>
-
-                <circle
-                    cx="29"
-                    cy="27"
-                    r="6"
-                    fill="#8b6b2c"/>
-
-                <circle
-                    cx="99"
-                    cy="80"
-                    r="6"
-                    fill="#8b6b2c"/>
-
-            </svg>`;
-
-        case "Cat":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M29 42
-                       L28 17
-                       L47 31
-                       Q60 25 73 31
-                       L92 17
-                       L91 48
-                       Q98 79 60 91
-                       Q22 79 29 42Z"
-                    fill="#f4a261"/>
-
-                <circle
-                    cx="45"
-                    cy="53"
-                    r="5"/>
-
-                <circle
-                    cx="75"
-                    cy="53"
-                    r="5"/>
-
-                <path
-                    d="M55 63 Q60 68 65 63"
-                    stroke="#333"
-                    stroke-width="4"
-                    fill="none"/>
-
-                <path
-                    d="M38 64 L20 61
-                       M38 70 L19 72
-                       M82 64 L100 61
-                       M82 70 L101 72"
-                    stroke="#555"
-                    stroke-width="2"/>
-
-            </svg>`;
-
-        case "Dog":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M28 40
-                       Q12 25 22 15
-                       Q39 14 43 38Z"
-                    fill="#9a6b45"/>
-
-                <path
-                    d="M92 40
-                       Q108 25 98 15
-                       Q81 14 77 38Z"
-                    fill="#9a6b45"/>
-
-                <circle
-                    cx="60"
-                    cy="58"
-                    r="34"
-                    fill="#d89b62"/>
-
-                <circle
-                    cx="47"
-                    cy="53"
-                    r="5"/>
-
-                <circle
-                    cx="73"
-                    cy="53"
-                    r="5"/>
-
-                <ellipse
-                    cx="60"
-                    cy="68"
-                    rx="9"
-                    ry="7"
-                    fill="#333"/>
-
-                <path
-                    d="M53 77 Q60 84 67 77"
-                    stroke="#333"
-                    stroke-width="4"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Elephant":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="57"
-                    r="38"
-                    fill="#9bb7c7"/>
-
-                <circle
-                    cx="24"
-                    cy="60"
-                    r="19"
-                    fill="#9bb7c7"/>
-
-                <circle
-                    cx="96"
-                    cy="60"
-                    r="19"
-                    fill="#9bb7c7"/>
-
-                <path
-                    d="M60 64
-                       Q52 88 60 99
-                       Q68 88 60 64"
-                    fill="#829eaf"/>
-
-                <circle
-                    cx="47"
-                    cy="52"
-                    r="4"/>
-
-                <circle
-                    cx="73"
-                    cy="52"
-                    r="4"/>
-
-            </svg>`;
-
-        case "Fish":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M85 60 L108 38 L108 82Z"
-                    fill="#ff9f68"/>
-
-                <ellipse
-                    cx="62"
-                    cy="60"
-                    rx="42"
-                    ry="30"
-                    fill="#59c3e6"/>
-
-                <circle
-                    cx="45"
-                    cy="52"
-                    r="6"
-                    fill="white"/>
-
-                <circle
-                    cx="45"
-                    cy="52"
-                    r="3"/>
-
-                <path
-                    d="M62 36 Q77 60 62 84"
-                    stroke="#2da5c9"
-                    stroke-width="5"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Giraffe":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M43 98
-                       L45 40
-                       Q43 25 54 17
-                       L67 22
-                       Q74 30 67 43
-                       L70 98Z"
-                    fill="#f6c95f"/>
-
-                <circle
-                    cx="58"
-                    cy="25"
-                    r="17"
-                    fill="#f6c95f"/>
-
-                <circle
-                    cx="52"
-                    cy="23"
-                    r="4"/>
-
-                <circle
-                    cx="65"
-                    cy="27"
-                    r="4"/>
-
-                <circle
-                    cx="48"
-                    cy="45"
-                    r="5"
-                    fill="#a76b3c"/>
-
-                <circle
-                    cx="61"
-                    cy="62"
-                    r="5"
-                    fill="#a76b3c"/>
-
-                <circle
-                    cx="50"
-                    cy="82"
-                    r="5"
-                    fill="#a76b3c"/>
-
-            </svg>`;
-
-        case "House":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M18 57 L60 20 L102 57Z"
-                    fill="#ff8585"/>
+            opacity=".12"/>
+
+
+        ${
+            item.word === "Apple"
+
+            ?
+
+            `
+            <path
+                d="M80 38
+                   Q75 20 87 12"
+                stroke="#5c984d"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"/>
+
+            <ellipse
+                cx="98"
+                cy="18"
+                rx="18"
+                ry="8"
+                fill="#75c45a"
+                transform="rotate(-25 98 18)"/>
+
+            <path
+                d="M80 43
+               C42 25 27 62 38 94
+               C48 122 72 126 80 126
+               C88 126 112 122 122 94
+               C133 62 118 25 80 43Z"
+                fill="${main}"/>
+
+            <path
+                d="M53 58
+                   Q65 49 74 52"
+                stroke="#ffb0b7"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"/>
+            `
+
+            :
+
+            item.word === "Banana"
+
+            ?
+
+            `
+            <path
+                d="M37 42
+                   Q53 105 111 107
+                   Q127 107 126 90
+                   Q91 94 68 70
+                   Q52 52 51 35Z"
+                fill="${main}"/>
+
+            <path
+                d="M52 40
+                   Q54 83 111 98"
+                stroke="#e5ae00"
+                stroke-width="7"
+                fill="none"/>
+
+            <circle
+                cx="38"
+                cy="40"
+                r="7"
+                fill="#806026"/>
+
+            <circle
+                cx="119"
+                cy="94"
+                r="7"
+                fill="#806026"/>
+            `
+
+            :
+
+            item.word === "Cat"
+
+            ?
+
+            `
+            <path
+                d="M43 54
+                   L40 24
+                   L60 39
+                   Q80 31 100 39
+                   L120 24
+                   L117 57
+                   Q127 95 80 111
+                   Q33 95 43 54Z"
+                fill="${main}"/>
+
+            <circle
+                cx="64"
+                cy="61"
+                r="6"
+                fill="#333"/>
+
+            <circle
+                cx="96"
+                cy="61"
+                r="6"
+                fill="#333"/>
+
+            <path
+                d="M72 75
+                   Q80 82 88 75"
+                stroke="#333"
+                stroke-width="4"
+                fill="none"/>
+
+            <path
+                d="M51 76 L25 71
+                   M51 84 L23 88
+                   M109 76 L135 71
+                   M109 84 L137 88"
+                stroke="#555"
+                stroke-width="3"/>
+            `
+
+            :
+
+            item.word === "Dog"
+
+            ?
+
+            `
+            <path
+                d="M47 48
+                   Q22 24 28 16
+                   Q48 15 59 43Z"
+                fill="${main}"/>
+
+            <path
+                d="M113 48
+                   Q138 24 132 16
+                   Q112 15 101 43Z"
+                fill="${main}"/>
+
+            <circle
+                cx="80"
+                cy="70"
+                r="45"
+                fill="#d89b62"/>
+
+            <circle
+                cx="64"
+                cy="63"
+                r="6"/>
+
+            <circle
+                cx="96"
+                cy="63"
+                r="6"/>
+
+            <ellipse
+                cx="80"
+                cy="78"
+                rx="11"
+                ry="8"/>
+
+            <path
+                d="M70 89
+                   Q80 98 90 89"
+                stroke="#333"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Elephant"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="72"
+                r="45"
+                fill="${main}"/>
+
+            <circle
+                cx="37"
+                cy="73"
+                r="24"
+                fill="${main}"/>
+
+            <circle
+                cx="123"
+                cy="73"
+                r="24"
+                fill="${main}"/>
+
+            <path
+                d="M80 77
+                   Q68 105 80 119
+                   Q92 105 80 77Z"
+                fill="#809cab"/>
+
+            <circle
+                cx="64"
+                cy="67"
+                r="6"/>
+
+            <circle
+                cx="96"
+                cy="67"
+                r="6"/>
+            `
+
+            :
+
+            item.word === "Fish"
+
+            ?
+
+            `
+            <path
+                d="M111 73
+                   L142 46
+                   L142 100Z"
+                fill="#ff9d67"/>
+
+            <ellipse
+                cx="78"
+                cy="73"
+                rx="49"
+                ry="36"
+                fill="${main}"/>
+
+            <circle
+                cx="59"
+                cy="64"
+                r="8"
+                fill="white"/>
+
+            <circle
+                cx="59"
+                cy="64"
+                r="4"/>
+
+            <path
+                d="M80 43
+                   Q100 73 80 103"
+                stroke="#249fc7"
+                stroke-width="6"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Giraffe"
+
+            ?
+
+            `
+            <path
+                d="M61 122
+                   L63 54
+                   Q58 35 72 24
+                   L88 30
+                   Q96 39 87 57
+                   L92 122Z"
+                fill="${main}"/>
+
+            <circle
+                cx="76"
+                cy="34"
+                r="22"
+                fill="${main}"/>
+
+            <circle
+                cx="68"
+                cy="34"
+                r="5"/>
+
+            <circle
+                cx="84"
+                cy="38"
+                r="5"/>
+
+            <circle
+                cx="65"
+                cy="61"
+                r="6"
+                fill="#a66b3c"/>
+
+            <circle
+                cx="83"
+                cy="83"
+                r="6"
+                fill="#a66b3c"/>
+
+            <circle
+                cx="68"
+                cy="104"
+                r="6"
+                fill="#a66b3c"/>
+            `
+
+            :
+
+            item.word === "House"
+
+            ?
+
+            `
+            <path
+                d="M25 63
+                   L80 18
+                   L135 63Z"
+                fill="#ff7c83"/>
+
+            <rect
+                x="37"
+                y="58"
+                width="86"
+                height="62"
+                rx="5"
+                fill="#ffd66b"/>
+
+            <rect
+                x="69"
+                y="83"
+                width="22"
+                height="37"
+                fill="#8c6bb3"/>
+
+            <rect
+                x="48"
+                y="72"
+                width="17"
+                height="17"
+                fill="#76cce8"/>
+
+            <rect
+                x="97"
+                y="72"
+                width="17"
+                height="17"
+                fill="#76cce8"/>
+            `
+
+            :
+
+            item.word === "Ice Cream"
+
+            ?
+
+            `
+            <path
+                d="M55 68
+                   L80 127
+                   L105 68Z"
+                fill="#d99250"/>
+
+            <path
+                d="M49 68
+                   Q42 48 59 42
+                   Q53 24 73 26
+                   Q85 10 98 28
+                   Q116 27 107 47
+                   Q119 58 101 68Z"
+                fill="${main}"/>
+
+            <circle
+                cx="68"
+                cy="48"
+                r="5"
+                fill="white"/>
+
+            <circle
+                cx="91"
+                cy="38"
+                r="5"
+                fill="white"/>
+            `
+
+            :
+
+            item.word === "Juice"
+
+            ?
+
+            `
+            <path
+                d="M47 43
+                   L113 43
+                   L106 119
+                   Q80 127 54 119Z"
+                fill="${main}"/>
+
+            <rect
+                x="57"
+                y="56"
+                width="47"
+                height="11"
+                rx="5"
+                fill="white"
+                opacity=".45"/>
+
+            <path
+                d="M91 43
+                   Q91 20 111 10"
+                stroke="#8a5b39"
+                stroke-width="6"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Kite"
+
+            ?
+
+            `
+            <path
+                d="M80 13
+                   L124 70
+                   L80 110
+                   L36 70Z"
+                fill="${main}"/>
+
+            <path
+                d="M80 13
+                   L80 110
+                   M36 70
+                   L124 70"
+                stroke="white"
+                stroke-width="5"/>
+
+            <path
+                d="M80 110
+                   Q101 119 87 132
+                   Q77 120 65 131"
+                stroke="#7563c7"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Lion"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="74"
+                r="50"
+                fill="#d98939"/>
+
+            <circle
+                cx="80"
+                cy="74"
+                r="35"
+                fill="#f5c66a"/>
+
+            <circle
+                cx="66"
+                cy="67"
+                r="6"/>
+
+            <circle
+                cx="94"
+                cy="67"
+                r="6"/>
+
+            <ellipse
+                cx="80"
+                cy="83"
+                rx="9"
+                ry="7"/>
+
+            <path
+                d="M70 94
+                   Q80 102 90 94"
+                stroke="#333"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Monkey"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="72"
+                r="43"
+                fill="${main}"/>
+
+            <circle
+                cx="39"
+                cy="70"
+                r="19"
+                fill="${main}"/>
+
+            <circle
+                cx="121"
+                cy="70"
+                r="19"
+                fill="${main}"/>
+
+            <ellipse
+                cx="80"
+                cy="83"
+                rx="29"
+                ry="22"
+                fill="#dca66f"/>
+
+            <circle
+                cx="67"
+                cy="69"
+                r="6"/>
+
+            <circle
+                cx="93"
+                cy="69"
+                r="6"/>
+            `
+
+            :
+
+            item.word === "Nut"
+
+            ?
+
+            `
+            <path
+                d="M80 27
+                   Q120 27 123 70
+                   Q126 112 80 124
+                   Q34 112 37 70
+                   Q40 27 80 27Z"
+                fill="${main}"/>
+
+            <path
+                d="M53 42
+                   Q80 58 107 42
+                   M44 66
+                   Q80 84 116 66
+                   M44 91
+                   Q80 109 116 91"
+                stroke="#89542d"
+                stroke-width="6"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Orange"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="75"
+                r="44"
+                fill="${main}"/>
+
+            <ellipse
+                cx="98"
+                cy="27"
+                rx="18"
+                ry="8"
+                fill="#71b954"
+                transform="rotate(-25 98 27)"/>
+
+            <circle
+                cx="63"
+                cy="62"
+                r="4"
+                fill="#f7bd58"/>
+
+            <circle
+                cx="91"
+                cy="86"
+                r="4"
+                fill="#f7bd58"/>
+            `
+
+            :
+
+            item.word === "Panda"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="72"
+                r="45"
+                fill="white"/>
+
+            <circle
+                cx="47"
+                cy="38"
+                r="15"/>
+
+            <circle
+                cx="113"
+                cy="38"
+                r="15"/>
+
+            <ellipse
+                cx="60"
+                cy="70"
+                rx="12"
+                ry="18"
+                transform="rotate(35 60 70)"/>
+
+            <ellipse
+                cx="100"
+                cy="70"
+                rx="12"
+                ry="18"
+                transform="rotate(-35 100 70)"/>
+
+            <circle
+                cx="62"
+                cy="69"
+                r="4"
+                fill="white"/>
+
+            <circle
+                cx="98"
+                cy="69"
+                r="4"
+                fill="white"/>
+
+            <ellipse
+                cx="80"
+                cy="86"
+                rx="9"
+                ry="6"/>
+            `
+
+            :
+
+            item.word === "Queen"
+
+            ?
+
+            `
+            <path
+                d="M42 47
+                   L55 18
+                   L80 40
+                   L105 18
+                   L118 47
+                   L109 61
+                   L51 61Z"
+                fill="${main}"
+                stroke="#d19c00"
+                stroke-width="4"/>
+
+            <circle
+                cx="55"
+                cy="25"
+                r="5"
+                fill="#ff6b8a"/>
+
+            <circle
+                cx="80"
+                cy="37"
+                r="5"
+                fill="#6bd7ee"/>
+
+            <circle
+                cx="105"
+                cy="25"
+                r="5"
+                fill="#ff6b8a"/>
+
+            <circle
+                cx="80"
+                cy="93"
+                r="35"
+                fill="#ffd6a5"/>
+
+            <circle
+                cx="68"
+                cy="90"
+                r="5"/>
+
+            <circle
+                cx="92"
+                cy="90"
+                r="5"/>
+
+            <path
+                d="M68 103
+                   Q80 111 92 103"
+                stroke="#d86b7b"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Rainbow"
+
+            ?
+
+            `
+            <path
+                d="M20 115
+                   Q80 20 140 115"
+                stroke="#ff6470"
+                stroke-width="17"
+                fill="none"/>
+
+            <path
+                d="M30 115
+                   Q80 37 130 115"
+                stroke="#ffd04d"
+                stroke-width="17"
+                fill="none"/>
+
+            <path
+                d="M40 115
+                   Q80 54 120 115"
+                stroke="#6bd69f"
+                stroke-width="17"
+                fill="none"/>
+
+            <path
+                d="M50 115
+                   Q80 70 110 115"
+                stroke="#69b9ff"
+                stroke-width="17"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Sun"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="75"
+                r="38"
+                fill="${main}"/>
+
+            <g
+                stroke="#ffb62e"
+                stroke-width="8"
+                stroke-linecap="round">
+
+                <path d="M80 18 V35"/>
+                <path d="M80 115 V98"/>
+                <path d="M23 75 H40"/>
+                <path d="M137 75 H120"/>
+                <path d="M40 35 L52 47"/>
+                <path d="M120 115 L108 103"/>
+                <path d="M120 35 L108 47"/>
+                <path d="M40 115 L52 103"/>
+
+            </g>
+
+            <circle
+                cx="67"
+                cy="72"
+                r="5"/>
+
+            <circle
+                cx="93"
+                cy="72"
+                r="5"/>
+
+            <path
+                d="M66 87
+                   Q80 97 94 87"
+                stroke="#d68d1f"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Tiger"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="74"
+                r="45"
+                fill="${main}"/>
+
+            <path
+                d="M54 43
+                   L66 61
+                   M106 43
+                   L94 61
+                   M48 72
+                   L66 77
+                   M112 72
+                   L94 77"
+                stroke="#333"
+                stroke-width="8"/>
+
+            <circle
+                cx="65"
+                cy="69"
+                r="6"/>
+
+            <circle
+                cx="95"
+                cy="69"
+                r="6"/>
+
+            <ellipse
+                cx="80"
+                cy="84"
+                rx="10"
+                ry="7"/>
+
+            <path
+                d="M69 95
+                   Q80 103 91 95"
+                stroke="#333"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Umbrella"
+
+            ?
+
+            `
+            <path
+                d="M22 65
+                   Q80 15 138 65Z"
+                fill="${main}"/>
+
+            <path
+                d="M38 65
+                   Q80 39 122 65"
+                stroke="white"
+                stroke-width="5"
+                fill="none"/>
+
+            <path
+                d="M80 65
+                   V111
+                   Q80 125 95 119"
+                stroke="#555"
+                stroke-width="8"
+                fill="none"
+                stroke-linecap="round"/>
+            `
+
+            :
+
+            item.word === "Violin"
+
+            ?
+
+            `
+            <path
+                d="M67 36
+                   Q45 44 58 62
+                   Q38 85 58 101
+                   Q72 111 80 129
+                   Q88 111 102 101
+                   Q122 85 102 62
+                   Q115 44 93 36Z"
+                fill="${main}"/>
+
+            <path
+                d="M80 36 V129"
+                stroke="#6f3d28"
+                stroke-width="5"/>
+
+            <path
+                d="M58 75
+                   Q80 84 102 75"
+                stroke="#6f3d28"
+                stroke-width="4"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Watermelon"
+
+            ?
+
+            `
+            <path
+                d="M20 58
+                   Q80 124 140 58Z"
+                fill="#65c76d"/>
+
+            <path
+                d="M30 59
+                   Q80 112 130 59Z"
+                fill="${main}"/>
+
+            <ellipse
+                cx="55"
+                cy="75"
+                rx="4"
+                ry="7"
+                fill="#333"/>
+
+            <ellipse
+                cx="80"
+                cy="91"
+                rx="4"
+                ry="7"
+                fill="#333"/>
+
+            <ellipse
+                cx="105"
+                cy="75"
+                rx="4"
+                ry="7"
+                fill="#333"/>
+            `
+
+            :
+
+            item.word === "Xylophone"
+
+            ?
+
+            `
+            <g transform="rotate(-5 80 75)">
 
                 <rect
                     x="27"
-                    y="54"
-                    width="66"
-                    height="47"
-                    rx="4"
-                    fill="#ffd66b"/>
-
-                <rect
-                    x="51"
-                    y="72"
-                    width="18"
-                    height="29"
-                    fill="#8d6bb3"/>
-
-                <rect
-                    x="35"
-                    y="65"
-                    width="13"
+                    y="43"
+                    width="100"
                     height="13"
-                    fill="#79cfee"/>
+                    rx="5"
+                    fill="#ff6b6b"/>
 
                 <rect
-                    x="72"
-                    y="65"
-                    width="13"
+                    x="32"
+                    y="59"
+                    width="95"
                     height="13"
-                    fill="#79cfee"/>
+                    rx="5"
+                    fill="#ffd24d"/>
 
-            </svg>`;
-
-        case "Ice Cream":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M40 54 L60 104 L80 54Z"
-                    fill="#d99250"/>
-
-                <path
-                    d="M37 55
-                       Q32 40 45 35
-                       Q40 20 57 22
-                       Q67 8 78 22
-                       Q94 20 88 37
-                       Q98 45 82 55Z"
-                    fill="#ff9ac2"/>
-
-                <circle
-                    cx="52"
-                    cy="40"
-                    r="4"
-                    fill="white"/>
-
-                <circle
-                    cx="70"
-                    cy="32"
-                    r="4"
-                    fill="white"/>
-
-            </svg>`;
-
-        case "Juice":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M35 35
-                       L85 35
-                       L80 98
-                       Q60 104 40 98Z"
-                    fill="#ffad42"/>
+                <rect
+                    x="37"
+                    y="75"
+                    width="90"
+                    height="13"
+                    rx="5"
+                    fill="#67d6a0"/>
 
                 <rect
                     x="42"
-                    y="45"
-                    width="36"
-                    height="9"
-                    rx="4"
-                    fill="white"
-                    opacity=".5"/>
+                    y="91"
+                    width="85"
+                    height="13"
+                    rx="5"
+                    fill="#65b8ed"/>
+
+            </g>
+
+            <path
+                d="M25 30
+                   L58 110
+                   M135 30
+                   L102 110"
+                stroke="#9a6b45"
+                stroke-width="7"
+                stroke-linecap="round"/>
+            `
+
+            :
+
+            item.word === "Yarn"
+
+            ?
+
+            `
+            <circle
+                cx="80"
+                cy="76"
+                r="45"
+                fill="${main}"/>
+
+            <path
+                d="M46 67
+                   Q80 39 114 67
+                   Q85 83 51 91
+                   Q80 110 116 84"
+                stroke="#8854d0"
+                stroke-width="6"
+                fill="none"/>
+
+            <path
+                d="M111 99
+                   Q135 115 143 133"
+                stroke="${main}"
+                stroke-width="6"
+                fill="none"/>
+            `
+
+            :
+
+            item.word === "Zebra"
+
+            ?
+
+            `
+            <ellipse
+                cx="80"
+                cy="76"
+                rx="47"
+                ry="39"
+                fill="white"/>
+
+            <path
+                d="M48 45
+                   L61 64
+                   M66 35
+                   L73 57
+                   M86 33
+                   L87 57
+                   M106 40
+                   L97 60
+                   M119 51
+                   L106 67"
+                stroke="#333"
+                stroke-width="8"/>
+
+            <circle
+                cx="65"
+                cy="74"
+                r="6"/>
+
+            <circle
+                cx="95"
+                cy="74"
+                r="6"/>
+
+            <ellipse
+                cx="80"
+                cy="88"
+                rx="10"
+                ry="6"/>
+            `
+
+            :
+
+            `
+            <circle
+                cx="80"
+                cy="75"
+                r="40"
+                fill="${main}"/>
+            `
+        }
 
-                <path
-                    d="M67 35
-                       Q67 15 82 8"
-                    stroke="#8b5a35"
-                    stroke-width="5"
-                    fill="none"/>
+    </svg>
 
-            </svg>`;
+    `;
 
-        case "Kite":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M60 12
-                       L94 58
-                       L60 91
-                       L27 58Z"
-                    fill="#ff6f91"/>
-
-                <path
-                    d="M60 12
-                       L60 91
-                       M27 58
-                       L94 58"
-                    stroke="white"
-                    stroke-width="4"/>
-
-                <path
-                    d="M60 91
-                       Q73 99 65 108
-                       Q58 101 51 107"
-                    stroke="#7c68c8"
-                    stroke-width="3"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Lion":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="59"
-                    r="43"
-                    fill="#d88a38"/>
-
-                <circle
-                    cx="60"
-                    cy="59"
-                    r="31"
-                    fill="#f5c66a"/>
-
-                <circle
-                    cx="48"
-                    cy="54"
-                    r="5"/>
-
-                <circle
-                    cx="72"
-                    cy="54"
-                    r="5"/>
-
-                <ellipse
-                    cx="60"
-                    cy="67"
-                    rx="8"
-                    ry="6"/>
-
-                <path
-                    d="M53 75 Q60 81 67 75"
-                    stroke="#333"
-                    stroke-width="3"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Monkey":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="59"
-                    r="35"
-                    fill="#9b633d"/>
-
-                <circle
-                    cx="25"
-                    cy="57"
-                    r="15"
-                    fill="#9b633d"/>
-
-                <circle
-                    cx="95"
-                    cy="57"
-                    r="15"
-                    fill="#9b633d"/>
-
-                <ellipse
-                    cx="60"
-                    cy="68"
-                    rx="24"
-                    ry="19"
-                    fill="#dca66f"/>
-
-                <circle
-                    cx="48"
-                    cy="55"
-                    r="5"/>
-
-                <circle
-                    cx="72"
-                    cy="55"
-                    r="5"/>
-
-            </svg>`;
-
-        case "Nut":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M60 20
-                       Q91 20 94 57
-                       Q96 92 60 102
-                       Q24 92 26 57
-                       Q29 20 60 20Z"
-                    fill="#b97a43"/>
-
-                <path
-                    d="M40 32
-                       Q60 45 80 32
-                       M33 52
-                       Q60 68 87 52
-                       M32 72
-                       Q60 88 88 72"
-                    stroke="#8e572e"
-                    stroke-width="5"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Orange":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="61"
-                    r="38"
-                    fill="#ff9f2d"/>
-
-                <ellipse
-                    cx="74"
-                    cy="20"
-                    rx="15"
-                    ry="7"
-                    fill="#72b957"
-                    transform="rotate(-25 74 20)"/>
-
-                <circle
-                    cx="45"
-                    cy="48"
-                    r="3"
-                    fill="#f7bd58"/>
-
-                <circle
-                    cx="70"
-                    cy="72"
-                    r="3"
-                    fill="#f7bd58"/>
-
-            </svg>`;
-
-        case "Panda":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="58"
-                    r="39"
-                    fill="white"/>
-
-                <circle
-                    cx="31"
-                    cy="29"
-                    r="13"/>
-
-                <circle
-                    cx="89"
-                    cy="29"
-                    r="13"/>
-
-                <ellipse
-                    cx="44"
-                    cy="54"
-                    rx="9"
-                    ry="14"
-                    transform="rotate(35 44 54)"/>
-
-                <ellipse
-                    cx="76"
-                    cy="54"
-                    rx="9"
-                    ry="14"
-                    transform="rotate(-35 76 54)"/>
-
-                <circle
-                    cx="46"
-                    cy="54"
-                    r="3"
-                    fill="white"/>
-
-                <circle
-                    cx="74"
-                    cy="54"
-                    r="3"
-                    fill="white"/>
-
-                <ellipse
-                    cx="60"
-                    cy="69"
-                    rx="7"
-                    ry="5"/>
-
-            </svg>`;
-
-        case "Queen":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M30 35
-                       L42 15
-                       L60 32
-                       L78 15
-                       L90 35
-                       L84 48
-                       L36 48Z"
-                    fill="#ffd83d"
-                    stroke="#d49c00"
-                    stroke-width="3"/>
-
-                <circle
-                    cx="42"
-                    cy="22"
-                    r="4"
-                    fill="#ff6b8a"/>
-
-                <circle
-                    cx="60"
-                    cy="30"
-                    r="4"
-                    fill="#6dd5ed"/>
-
-                <circle
-                    cx="78"
-                    cy="22"
-                    r="4"
-                    fill="#ff6b8a"/>
-
-                <circle
-                    cx="60"
-                    cy="72"
-                    r="31"
-                    fill="#ffd6a5"/>
-
-                <circle
-                    cx="49"
-                    cy="70"
-                    r="4"/>
-
-                <circle
-                    cx="71"
-                    cy="70"
-                    r="4"/>
-
-                <path
-                    d="M49 82 Q60 91 71 82"
-                    stroke="#d86b7b"
-                    stroke-width="4"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Rainbow":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M15 90 Q60 20 105 90"
-                    stroke="#ff5d6c"
-                    stroke-width="14"
-                    fill="none"/>
-
-                <path
-                    d="M23 90 Q60 34 97 90"
-                    stroke="#ffc94d"
-                    stroke-width="14"
-                    fill="none"/>
-
-                <path
-                    d="M31 90 Q60 48 89 90"
-                    stroke="#6fd6a7"
-                    stroke-width="14"
-                    fill="none"/>
-
-                <path
-                    d="M39 90 Q60 61 81 90"
-                    stroke="#72b7ff"
-                    stroke-width="14"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Sun":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="60"
-                    r="30"
-                    fill="#ffd83d"/>
-
-                <g
-                    stroke="#ffb62e"
-                    stroke-width="7"
-                    stroke-linecap="round">
-
-                    <path d="M60 15 V27"/>
-                    <path d="M60 93 V105"/>
-                    <path d="M15 60 H27"/>
-                    <path d="M93 60 H105"/>
-                    <path d="M28 28 L37 37"/>
-                    <path d="M83 83 L92 92"/>
-                    <path d="M92 28 L83 37"/>
-                    <path d="M37 83 L28 92"/>
-
-                </g>
-
-                <circle
-                    cx="49"
-                    cy="57"
-                    r="4"/>
-
-                <circle
-                    cx="71"
-                    cy="57"
-                    r="4"/>
-
-                <path
-                    d="M48 70 Q60 80 72 70"
-                    stroke="#d68d1f"
-                    stroke-width="4"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Tiger":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="59"
-                    r="39"
-                    fill="#ffae3d"/>
-
-                <path
-                    d="M38 33 L47 48
-                       M82 33 L73 48
-                       M34 57 L48 61
-                       M86 57 L72 61"
-                    stroke="#333"
-                    stroke-width="6"/>
-
-                <circle
-                    cx="47"
-                    cy="56"
-                    r="5"/>
-
-                <circle
-                    cx="73"
-                    cy="56"
-                    r="5"/>
-
-                <ellipse
-                    cx="60"
-                    cy="69"
-                    rx="8"
-                    ry="6"/>
-
-                <path
-                    d="M52 78 Q60 85 68 78"
-                    stroke="#333"
-                    stroke-width="4"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Umbrella":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M20 55 Q60 17 100 55Z"
-                    fill="#ff7190"/>
-
-                <path
-                    d="M30 55 Q60 35 90 55"
-                    stroke="white"
-                    stroke-width="5"
-                    fill="none"/>
-
-                <path
-                    d="M60 55 V96
-                       Q60 108 72 104"
-                    stroke="#555"
-                    stroke-width="7"
-                    fill="none"
-                    stroke-linecap="round"/>
-
-            </svg>`;
-
-        case "Violin":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M52 30
-                       Q37 37 47 52
-                       Q32 70 48 84
-                       Q58 92 60 104
-                       Q62 92 72 84
-                       Q88 70 73 52
-                       Q83 37 68 30Z"
-                    fill="#a9623a"/>
-
-                <path
-                    d="M60 30 V104"
-                    stroke="#6f3d28"
-                    stroke-width="4"/>
-
-                <path
-                    d="M48 61 Q60 67 72 61"
-                    stroke="#6f3d28"
-                    stroke-width="3"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Watermelon":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <path
-                    d="M18 45
-                       Q60 100 102 45Z"
-                    fill="#65c76d"/>
-
-                <path
-                    d="M25 47
-                       Q60 91 95 47Z"
-                    fill="#ff6868"/>
-
-                <circle
-                    cx="42"
-                    cy="59"
-                    r="3"/>
-
-                <circle
-                    cx="60"
-                    cy="72"
-                    r="3"/>
-
-                <circle
-                    cx="77"
-                    cy="59"
-                    r="3"/>
-
-            </svg>`;
-
-        case "Xylophone":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <g transform="rotate(-5 60 65)">
-
-                    <rect
-                        x="20"
-                        y="35"
-                        width="75"
-                        height="10"
-                        rx="4"
-                        fill="#ff6b6b"/>
-
-                    <rect
-                        x="25"
-                        y="48"
-                        width="70"
-                        height="10"
-                        rx="4"
-                        fill="#ffd24d"/>
-
-                    <rect
-                        x="30"
-                        y="61"
-                        width="65"
-                        height="10"
-                        rx="4"
-                        fill="#67d6a0"/>
-
-                    <rect
-                        x="35"
-                        y="74"
-                        width="60"
-                        height="10"
-                        rx="4"
-                        fill="#65b8ed"/>
-
-                </g>
-
-                <path
-                    d="M22 22 L45 92
-                       M92 22 L69 92"
-                    stroke="#9a6b45"
-                    stroke-width="6"
-                    stroke-linecap="round"/>
-
-            </svg>`;
-
-        case "Yarn":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <circle
-                    cx="60"
-                    cy="63"
-                    r="37"
-                    fill="#c48cff"/>
-
-                <path
-                    d="M33 58
-                       Q60 35 87 58
-                       Q65 70 38 77
-                       Q60 91 88 70"
-                    stroke="#8b5ad6"
-                    stroke-width="5"
-                    fill="none"/>
-
-                <path
-                    d="M83 82
-                       Q100 94 106 107"
-                    stroke="#c48cff"
-                    stroke-width="5"
-                    fill="none"/>
-
-            </svg>`;
-
-        case "Zebra":
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                ${shadow}
-
-                <ellipse
-                    cx="60"
-                    cy="62"
-                    rx="40"
-                    ry="34"
-                    fill="white"/>
-
-                <path
-                    d="M33 38 L45 52
-                       M46 31 L55 48
-                       M63 28 L64 49
-                       M79 32 L73 50
-                       M91 40 L81 55"
-                    stroke="#333"
-                    stroke-width="7"/>
-
-                <circle
-                    cx="47"
-                    cy="61"
-                    r="5"/>
-
-                <circle
-                    cx="73"
-                    cy="61"
-                    r="5"/>
-
-                <ellipse
-                    cx="60"
-                    cy="73"
-                    rx="8"
-                    ry="5"/>
-
-            </svg>`;
-
-        default:
-
-            return `
-            <svg viewBox="0 0 120 120">
-
-                <circle
-                    cx="60"
-                    cy="60"
-                    r="40"
-                    fill="#ddd"/>
-
-            </svg>`;
-    }
 }
 
 
-/* ==========================================================
-   CREATE LETTER CARDS
-========================================================== */
+/* =========================================================
+   GET RANDOM WRONG ANSWERS
+========================================================= */
 
-function createLetterCards() {
+function getChoices(correct) {
 
-    const container =
-        document.getElementById("letterCards");
-
-    container.innerHTML = "";
-
-    items.forEach(item => {
-
-        const card =
-            document.createElement("button");
-
-        card.className =
-            "letter-card";
-
-        card.dataset.letter =
-            item.letter;
-
-        card.innerHTML = `
-            <div class="letter">
-                ${item.letter}
-            </div>
-        `;
-
-        card.addEventListener(
-            "click",
-            () => {
-
-                selectLetter(
-                    item.letter,
-                    card
-                );
-
-            }
+    const wrong =
+        questions.filter(
+            q =>
+                q.letter !==
+                correct.letter
         );
 
-        container.appendChild(card);
 
-    });
-
-}
+    shuffle(wrong);
 
 
-/* ==========================================================
-   CREATE PICTURE CARDS
-========================================================== */
+    const choices = [
+        correct,
+        wrong[0],
+        wrong[1],
+        wrong[2]
+    ];
 
-function createPictureCards() {
 
-    const container =
-        document.getElementById("pictureCards");
-
-    container.innerHTML = "";
-
-    const shuffled =
-        shuffle([...items]);
-
-    shuffled.forEach(item => {
-
-        const card =
-            document.createElement("button");
-
-        card.className =
-            "picture-card";
-
-        card.dataset.word =
-            item.word;
-
-        card.dataset.letter =
-            item.letter;
-
-        card.innerHTML = `
-
-            ${svgFor(item.word)}
-
-            <div class="word">
-                ${item.word}
-            </div>
-
-        `;
-
-        card.addEventListener(
-            "click",
-            () => {
-
-                selectPicture(
-                    item,
-                    card
-                );
-
-            }
-        );
-
-        container.appendChild(card);
-
-    });
+    return shuffle(choices);
 
 }
 
 
-/* ==========================================================
-   SELECT LETTER
-========================================================== */
+/* =========================================================
+   LOAD QUESTION
+========================================================= */
 
-function selectLetter(
-    letter,
-    card
-) {
+function loadQuestion() {
 
-    if (
-        card.classList.contains(
-            "matched"
-        )
-    ) {
+    answered = false;
 
-        return;
-    }
+    const current =
+        questions[currentIndex];
+
 
     document
-        .querySelectorAll(
-            ".letter-card"
-        )
-        .forEach(c =>
-            c.classList.remove(
-                "selected"
-            )
+        .getElementById("bigLetter")
+        .textContent =
+        current.letter;
+
+
+    document
+        .getElementById("questionWord")
+        .textContent =
+        current.letter +
+        " is for...";
+
+
+    document
+        .getElementById("letterProgress")
+        .textContent =
+        current.letter;
+
+
+    document
+        .getElementById("feedback")
+        .textContent =
+        "";
+
+
+    document
+        .getElementById("feedback")
+        .className =
+        "feedback";
+
+
+    document
+        .getElementById("nextButton")
+        .style.display =
+        "none";
+
+
+    const choices =
+        document.getElementById(
+            "choices"
         );
 
-    card.classList.add(
-        "selected"
+
+    choices.innerHTML = "";
+
+
+    const options =
+        getChoices(current);
+
+
+    options.forEach(
+        (item, index) => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "choice";
+
+
+            button.innerHTML = `
+
+                <div
+                    class="choice-number">
+
+                    ${index + 1}
+
+                </div>
+
+                ${createPicture(item)}
+
+                <div
+                    class="choice-word">
+
+                    ${item.word}
+
+                </div>
+
+            `;
+
+
+            button.onclick =
+                () =>
+                checkAnswer(
+                    item,
+                    button
+                );
+
+
+            choices.appendChild(
+                button
+            );
+
+        }
     );
 
-    selectedLetter =
-        letter;
-
-    document
-        .getElementById(
-            "selectedInfo"
-        )
-        .innerHTML =
-        `🔤 You chose
-        <strong>${letter}</strong>
-        — find the matching picture! 🖼️`;
-
-    document
-        .getElementById(
-            "message"
-        )
-        .textContent = "";
-
-    speak(letter);
-
 }
 
 
-/* ==========================================================
-   SELECT PICTURE
-========================================================== */
+/* =========================================================
+   CHECK ANSWER
+========================================================= */
 
-function selectPicture(
+function checkAnswer(
     item,
-    card
+    button
 ) {
 
-    if (!selectedLetter) {
-
-        document
-            .getElementById(
-                "message"
-            )
-            .textContent =
-            "👆 Choose a letter first!";
-
+    if (answered)
         return;
-    }
-
-    if (
-        card.classList.contains(
-            "matched"
-        )
-    ) {
-
-        return;
-    }
 
 
-    /* ============================
-       CORRECT
-    ============================ */
+    const current =
+        questions[currentIndex];
+
 
     if (
         item.letter ===
-        selectedLetter
+        current.letter
     ) {
 
-        card.classList.add(
-            "match-success"
-        );
+        answered = true;
 
-        const letterCard =
-            document.querySelector(
-                `.letter-card[data-letter="${selectedLetter}"]`
-            );
-
-        letterCard.classList.add(
-            "match-success"
-        );
-
-
-        /* ADD SCORE */
 
         score += 10;
 
-        matchCount++;
-
-        updateScore();
-
-
-        /* STAR */
-
-        createStar();
-
-
-        /* MESSAGE */
 
         document
-            .getElementById(
-                "message"
-            )
+            .getElementById("score")
+            .textContent =
+            score;
+
+
+        button.style.transform =
+            "scale(1.08)";
+
+
+        button.style.filter =
+            "brightness(1.2)";
+
+
+        document
+            .getElementById("feedback")
             .innerHTML =
 
-            `🎉 Great!
-            <strong>${item.letter}</strong>
+            `🎉 YES!
+            ${current.letter}
             is for
-            <strong>${item.word}</strong>!
+            ${current.word}!
             ⭐`;
 
 
-        /* VOICE */
+        document
+            .getElementById("feedback")
+            .className =
+            "feedback correct";
+
 
         speak(
-            item.letter +
+            current.letter +
             " is for " +
-            item.word
+            current.word
         );
 
 
-        /* MARK MATCHED */
+        createConfettiSmall();
 
-        setTimeout(
-            () => {
-
-                card.classList.remove(
-                    "match-success"
-                );
-
-                letterCard.classList.remove(
-                    "match-success"
-                );
-
-                card.classList.add(
-                    "matched"
-                );
-
-                letterCard.classList.add(
-                    "matched"
-                );
-
-            },
-            500
-        );
-
-
-        selectedLetter =
-            null;
-
-
-        document
-            .querySelectorAll(
-                ".letter-card"
-            )
-            .forEach(c =>
-                c.classList.remove(
-                    "selected"
-                )
-            );
-
-
-        /* CHECK COMPLETE */
 
         if (
-            matchCount ===
-            items.length
+            currentIndex <
+            questions.length - 1
         ) {
 
+            document
+                .getElementById(
+                    "nextButton"
+                )
+                .style.display =
+                "block";
+
+        }
+
+        else {
+
             setTimeout(
-                showWinScreen,
-                900
+                showWin,
+                1200
             );
 
         }
 
     }
 
-
-    /* ============================
-       WRONG
-    ============================ */
-
     else {
 
-        card.classList.add(
-            "match-wrong"
+        button.classList.add(
+            "wrong"
         );
 
-        setTimeout(
-            () => {
 
-                card.classList.remove(
-                    "match-wrong"
-                );
+        document
+            .getElementById("feedback")
+            .innerHTML =
+            "💡 Try again!";
 
-            },
-            500
-        );
+
+        document
+            .getElementById("feedback")
+            .className =
+            "feedback wrong";
 
 
         score =
@@ -2443,177 +2615,27 @@ function selectPicture(
                 score - 2
             );
 
-        updateScore();
-
 
         document
-            .getElementById(
-                "message"
-            )
+            .getElementById("score")
             .textContent =
-            "💡 Not quite! Try another picture.";
+            score;
 
 
         speak(
             "Try again"
         );
 
-    }
-
-}
-
-
-/* ==========================================================
-   UPDATE SCORE
-========================================================== */
-
-function updateScore() {
-
-    document
-        .getElementById(
-            "score"
-        )
-        .textContent =
-        score;
-
-
-    document
-        .getElementById(
-            "matchCount"
-        )
-        .textContent =
-        matchCount;
-
-
-    const percentage =
-        Math.round(
-            (
-                matchCount /
-                items.length
-            ) * 100
-        );
-
-
-    document
-        .getElementById(
-            "progress"
-        )
-        .textContent =
-        percentage + "%";
-
-}
-
-
-/* ==========================================================
-   STAR ANIMATION
-========================================================== */
-
-function createStar() {
-
-    const star =
-        document.createElement(
-            "div"
-        );
-
-    star.className =
-        "star-popup";
-
-    star.textContent =
-        "⭐";
-
-    star.style.left =
-        (
-            40 +
-            Math.random() * 20
-        ) + "%";
-
-    star.style.top =
-        (
-            40 +
-            Math.random() * 20
-        ) + "%";
-
-    document.body.appendChild(
-        star
-    );
-
-    setTimeout(
-        () => {
-
-            star.remove();
-
-        },
-        1000
-    );
-
-}
-
-
-/* ==========================================================
-   CONFETTI
-========================================================== */
-
-function createConfetti() {
-
-    const symbols = [
-        "🎉",
-        "⭐",
-        "✨",
-        "🌈",
-        "💖"
-    ];
-
-    for (
-        let i = 0;
-        i < 60;
-        i++
-    ) {
-
-        const piece =
-            document.createElement(
-                "div"
-            );
-
-        piece.className =
-            "confetti";
-
-        piece.textContent =
-            symbols[
-                Math.floor(
-                    Math.random() *
-                    symbols.length
-                )
-            ];
-
-        piece.style.left =
-            Math.random() *
-            100 +
-            "vw";
-
-        piece.style.animationDelay =
-            Math.random() *
-            1.2 +
-            "s";
-
-        piece.style.fontSize =
-            (
-                12 +
-                Math.random() * 15
-            ) +
-            "px";
-
-        document.body.appendChild(
-            piece
-        );
-
 
         setTimeout(
             () => {
 
-                piece.remove();
+                button.classList.remove(
+                    "wrong"
+                );
 
             },
-            4000
+            500
         );
 
     }
@@ -2621,15 +2643,250 @@ function createConfetti() {
 }
 
 
-/* ==========================================================
-   WIN SCREEN
-========================================================== */
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
 
-function showWinScreen() {
+function nextQuestion() {
+
+    currentIndex++;
+
+    loadQuestion();
+
+}
+
+
+/* =========================================================
+   SPEECH
+========================================================= */
+
+function speak(text) {
+
+    if (!soundOn)
+        return;
+
+
+    if (
+        !("speechSynthesis" in window)
+    )
+        return;
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    speech.lang =
+        "en-US";
+
+
+    speech.rate =
+        .72;
+
+
+    speech.pitch =
+        1.15;
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+/* =========================================================
+   SOUND
+========================================================= */
+
+function toggleSound() {
+
+    soundOn =
+        !soundOn;
+
 
     document
         .getElementById(
-            "gameArea"
+            "soundButton"
+        )
+        .textContent =
+        soundOn
+        ? "🔊"
+        : "🔇";
+
+
+    if (soundOn) {
+
+        speak(
+            "Sound on"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL CONFETTI
+========================================================= */
+
+function createConfettiSmall() {
+
+    const icons = [
+        "⭐",
+        "✨",
+        "💖"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 10;
+        i++
+    ) {
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+
+        item.className =
+            "confetti";
+
+
+        item.textContent =
+            icons[
+                Math.floor(
+                    Math.random() *
+                    icons.length
+                )
+            ];
+
+
+        item.style.left =
+            (
+                30 +
+                Math.random() * 40
+            ) +
+            "vw";
+
+
+        item.style.fontSize =
+            (
+                15 +
+                Math.random() * 20
+            ) +
+            "px";
+
+
+        document.body.appendChild(
+            item
+        );
+
+
+        setTimeout(
+            () =>
+                item.remove(),
+            3000
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   BIG CONFETTI
+========================================================= */
+
+function createBigConfetti() {
+
+    const icons = [
+        "🎉",
+        "⭐",
+        "✨",
+        "🌈",
+        "💖",
+        "🎊"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 70;
+        i++
+    ) {
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+
+        item.className =
+            "confetti";
+
+
+        item.textContent =
+            icons[
+                Math.floor(
+                    Math.random() *
+                    icons.length
+                )
+            ];
+
+
+        item.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        item.style.animationDelay =
+            Math.random() *
+            1.5 +
+            "s";
+
+
+        item.style.fontSize =
+            (
+                15 +
+                Math.random() * 20
+            ) +
+            "px";
+
+
+        document.body.appendChild(
+            item
+        );
+
+
+        setTimeout(
+            () =>
+                item.remove(),
+            4500
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   WIN
+========================================================= */
+
+function showWin() {
+
+    document
+        .getElementById(
+            "gameScreen"
         )
         .style.display =
         "none";
@@ -2651,35 +2908,45 @@ function showWinScreen() {
         score;
 
 
-    createConfetti();
+    createBigConfetti();
 
 
     speak(
-        "Amazing! You matched all the letters from A to Z!"
+        "Amazing! You completed A to Z!"
     );
 
 }
 
 
-/* ==========================================================
+/* =========================================================
    RESTART
-========================================================== */
+========================================================= */
 
 function restartGame() {
 
-    selectedLetter =
-        null;
+    currentIndex =
+        0;
+
 
     score =
         0;
 
-    matchCount =
-        0;
+
+    answered =
+        false;
 
 
     document
         .getElementById(
-            "gameArea"
+            "score"
+        )
+        .textContent =
+        "0";
+
+
+    document
+        .getElementById(
+            "gameScreen"
         )
         .style.display =
         "block";
@@ -2693,35 +2960,14 @@ function restartGame() {
         "none";
 
 
-    document
-        .getElementById(
-            "selectedInfo"
-        )
-        .innerHTML =
-        "Choose a letter! 🔤";
-
-
-    document
-        .getElementById(
-            "message"
-        )
-        .textContent =
-        "";
-
-
-    updateScore();
-
-
-    createLetterCards();
-
-    createPictureCards();
+    loadQuestion();
 
 }
 
 
-/* ==========================================================
-   START
-========================================================== */
+/* =========================================================
+   START GAME
+========================================================= */
 
 restartGame();
 
