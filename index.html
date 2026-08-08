@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A-Z Matching Game</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -14,55 +16,155 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+
+    font-family:
+        "Comic Sans MS",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
     background:
-        radial-gradient(circle at 10% 10%, rgba(255,255,255,.8) 0 35px, transparent 36px),
-        radial-gradient(circle at 90% 15%, rgba(255,255,255,.7) 0 30px, transparent 31px),
-        linear-gradient(135deg, #9fe8ff, #cfc1ff, #ffd5e6);
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,255,255,.85) 0 35px,
+            transparent 36px
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(255,255,255,.75) 0 30px,
+            transparent 31px
+        ),
+        linear-gradient(
+            135deg,
+            #9fe8ff,
+            #cfc1ff,
+            #ffd5e6
+        );
+
     display: flex;
     justify-content: center;
+
     padding: 20px;
+
     color: #4d4d4d;
 }
 
+/* ================================
+   GAME CONTAINER
+================================ */
+
 .game {
+
     width: min(1100px, 100%);
-    background: rgba(255,255,255,.95);
+
+    background: rgba(255,255,255,.96);
+
     border-radius: 35px;
+
     padding: 25px;
-    box-shadow: 0 20px 60px rgba(60,50,100,.22);
+
+    box-shadow:
+        0 20px 60px rgba(60,50,100,.22);
+
+    position: relative;
+
+    overflow: hidden;
 }
+
+/* ================================
+   HEADER
+================================ */
 
 header {
     text-align: center;
 }
 
 h1 {
+
     margin: 0;
-    font-size: clamp(32px, 6vw, 58px);
+
+    font-size:
+        clamp(32px, 6vw, 58px);
+
     color: #6652b5;
-    text-shadow: 3px 3px #eee8ff;
+
+    text-shadow:
+        3px 3px #eee8ff;
 }
 
 .subtitle {
+
     font-size: 18px;
+
     color: #777;
+
     margin-top: 5px;
 }
 
+/* ================================
+   SOUND BUTTON
+================================ */
+
+.sound-btn {
+
+    position: absolute;
+
+    top: 22px;
+    right: 22px;
+
+    border: none;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.12);
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.sound-btn:hover {
+
+    transform: scale(1.1);
+}
+
+/* ================================
+   TOP BAR
+================================ */
+
 .topbar {
+
     margin: 20px 0;
+
     display: flex;
+
     justify-content: center;
+
     flex-wrap: wrap;
+
     gap: 12px;
 }
 
 .info {
+
     background: white;
-    padding: 10px 18px;
+
+    padding:
+        10px 18px;
+
     border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+
     font-weight: bold;
 }
 
@@ -78,68 +180,115 @@ h1 {
     color: #6652b5;
 }
 
+/* ================================
+   INSTRUCTIONS
+================================ */
+
 .instructions {
+
     text-align: center;
+
     font-size: 20px;
+
     color: #666;
-    margin-bottom: 18px;
+
+    margin-bottom: 10px;
 }
 
 .selected-info {
+
     text-align: center;
+
     min-height: 42px;
+
     font-size: 24px;
+
     font-weight: bold;
+
     color: #ff6688;
-    margin-bottom: 15px;
+
+    margin-bottom: 12px;
 }
 
-/* =========================
+/* ================================
    MATCHING AREA
-========================= */
+================================ */
 
 .matching-area {
+
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        1fr 1fr;
+
     gap: 25px;
 }
 
 .column-title {
+
     text-align: center;
+
     font-size: 23px;
+
     font-weight: bold;
+
     margin-bottom: 12px;
+
     color: #6652b5;
 }
 
 .cards {
+
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
     gap: 12px;
 }
 
-/* =========================
-   LETTER CARDS
-========================= */
+/* ================================
+   CARDS
+================================ */
 
 .letter-card,
 .picture-card {
+
     border: none;
+
     border-radius: 22px;
+
     min-height: 120px;
-    background: linear-gradient(145deg, #ffffff, #f4f0ff);
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f4f0ff
+        );
+
     box-shadow:
         0 7px 0 #d9d3ee,
         0 10px 20px rgba(60,50,100,.10);
+
     cursor: pointer;
-    transition: .2s ease;
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+
     position: relative;
+
     overflow: hidden;
 }
 
 .letter-card:hover,
 .picture-card:hover {
-    transform: translateY(-5px);
+
+    transform:
+        translateY(-5px)
+        rotate(-1deg);
+
     box-shadow:
         0 12px 0 #d9d3ee,
         0 15px 25px rgba(60,50,100,.14);
@@ -147,134 +296,107 @@ h1 {
 
 .letter-card:active,
 .picture-card:active {
-    transform: translateY(3px);
-    box-shadow: 0 4px 0 #d9d3ee;
+
+    transform:
+        translateY(3px);
 }
 
 .letter {
+
     font-size: 65px;
+
     font-weight: 900;
+
     color: #ff6b8a;
-    text-shadow: 3px 3px #ffd8e2;
+
+    text-shadow:
+        3px 3px #ffd8e2;
 }
 
 .picture-card {
+
     padding: 8px;
 }
 
 .picture-card svg {
+
     width: 80px;
+
     height: 80px;
 }
 
 .word {
+
     font-size: 14px;
+
     font-weight: bold;
+
     color: #666;
 }
 
-/* =========================
-   SELECTED
-========================= */
+/* ================================
+   SELECTED CARD
+================================ */
 
 .selected {
-    transform: scale(1.06) !important;
-    background: linear-gradient(145deg, #fff1a8, #fffbe1);
+
+    transform:
+        scale(1.07) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff1a8,
+            #fffbe1
+        );
+
     box-shadow:
         0 8px 0 #e5c94c,
         0 15px 25px rgba(230,190,50,.25);
 }
 
-/* =========================
-   MATCHED
-========================= */
+/* ================================
+   MATCHED CARD
+================================ */
 
 .matched {
+
     opacity: .35;
+
     cursor: default;
+
     pointer-events: none;
-    transform: scale(.96);
+
+    transform:
+        scale(.96);
 }
+
+/* ================================
+   SUCCESS
+================================ */
 
 .match-success {
-    animation: success .6s ease;
+
+    animation:
+        matchSuccess .65s ease;
 }
 
-.match-wrong {
-    animation: shake .45s ease;
-}
+@keyframes matchSuccess {
 
-/* =========================
-   MESSAGE
-========================= */
-
-.message {
-    min-height: 45px;
-    text-align: center;
-    font-size: 23px;
-    font-weight: bold;
-    margin: 20px 0 5px;
-}
-
-/* =========================
-   BUTTON
-========================= */
-
-.reset-btn {
-    display: block;
-    margin: 15px auto 0;
-    border: none;
-    border-radius: 25px;
-    padding: 13px 28px;
-    font-size: 18px;
-    font-weight: bold;
-    color: white;
-    background: linear-gradient(135deg, #ff7198, #8f78e8);
-    box-shadow: 0 6px 0 #6654b5;
-    cursor: pointer;
-}
-
-.reset-btn:hover {
-    transform: translateY(-3px);
-}
-
-/* =========================
-   WIN SCREEN
-========================= */
-
-.win-screen {
-    display: none;
-    text-align: center;
-    padding: 45px 15px;
-}
-
-.trophy {
-    font-size: 95px;
-    animation: bounce 1s infinite alternate;
-}
-
-.win-screen h2 {
-    color: #6652b5;
-    font-size: 42px;
-    margin: 10px 0;
-}
-
-.final-score {
-    font-size: 25px;
-    margin: 15px;
-}
-
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes success {
     0% {
         transform: scale(1);
     }
 
-    40% {
-        transform: scale(1.15) rotate(3deg);
+    35% {
+        transform:
+            scale(1.15)
+            rotate(3deg);
+    }
+
+    70% {
+        transform:
+            scale(.98)
+            rotate(-2deg);
     }
 
     100% {
@@ -282,33 +404,242 @@ h1 {
     }
 }
 
+/* ================================
+   WRONG
+================================ */
+
+.match-wrong {
+
+    animation:
+        shake .45s ease;
+}
+
 @keyframes shake {
+
     0%,100% {
         transform: translateX(0);
     }
 
     25% {
-        transform: translateX(-8px);
+        transform:
+            translateX(-9px);
     }
 
     75% {
-        transform: translateX(8px);
+        transform:
+            translateX(9px);
     }
+}
+
+/* ================================
+   MESSAGE
+================================ */
+
+.message {
+
+    min-height: 48px;
+
+    text-align: center;
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    margin:
+        20px 0 5px;
+}
+
+/* ================================
+   RESET BUTTON
+================================ */
+
+.reset-btn {
+
+    display: block;
+
+    margin:
+        15px auto 0;
+
+    border: none;
+
+    border-radius: 25px;
+
+    padding:
+        13px 28px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7198,
+            #8f78e8
+        );
+
+    box-shadow:
+        0 6px 0 #6654b5;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.reset-btn:hover {
+
+    transform:
+        translateY(-3px);
+}
+
+/* ================================
+   STAR POPUP
+================================ */
+
+.star-popup {
+
+    position: fixed;
+
+    font-size: 42px;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    animation:
+        starFloat 1s ease forwards;
+}
+
+@keyframes starFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            scale(.5);
+
+        opacity: 0;
+    }
+
+    30% {
+
+        transform:
+            translateY(-25px)
+            scale(1.2);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(-120px)
+            scale(.8);
+
+        opacity: 0;
+    }
+}
+
+/* ================================
+   CONFETTI
+================================ */
+
+.confetti {
+
+    position: fixed;
+
+    width: 10px;
+    height: 16px;
+
+    top: -20px;
+
+    z-index: 9998;
+
+    pointer-events: none;
+
+    animation:
+        confettiFall 2.5s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+/* ================================
+   WIN SCREEN
+================================ */
+
+.win-screen {
+
+    display: none;
+
+    text-align: center;
+
+    padding:
+        45px 15px;
+}
+
+.trophy {
+
+    font-size: 100px;
+
+    animation:
+        bounce 1s infinite alternate;
 }
 
 @keyframes bounce {
+
     from {
-        transform: translateY(0);
+        transform:
+            translateY(0);
     }
 
     to {
-        transform: translateY(-15px);
+        transform:
+            translateY(-15px);
     }
 }
 
-/* =========================
+.win-screen h2 {
+
+    color: #6652b5;
+
+    font-size: 42px;
+
+    margin:
+        10px 0;
+}
+
+.final-score {
+
+    font-size: 25px;
+
+    margin:
+        15px;
+}
+
+/* ================================
    MOBILE
-========================= */
+================================ */
 
 @media (max-width: 750px) {
 
@@ -317,40 +648,65 @@ h1 {
     }
 
     .game {
+
         padding: 15px;
+
         border-radius: 25px;
     }
 
+    .sound-btn {
+
+        top: 12px;
+        right: 12px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 19px;
+    }
+
     .matching-area {
-        grid-template-columns: 1fr;
+
+        grid-template-columns:
+            1fr;
+
         gap: 25px;
     }
 
     .cards {
-        grid-template-columns: repeat(4, 1fr);
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
         gap: 9px;
     }
 
     .letter-card,
     .picture-card {
+
         min-height: 95px;
+
         border-radius: 17px;
     }
 
     .letter {
+
         font-size: 48px;
     }
 
     .picture-card svg {
+
         width: 58px;
         height: 58px;
     }
 
     .word {
+
         font-size: 11px;
     }
 
     .instructions {
+
         font-size: 17px;
     }
 }
@@ -358,19 +714,24 @@ h1 {
 @media (max-width: 430px) {
 
     .cards {
-        grid-template-columns: repeat(3, 1fr);
+
+        grid-template-columns:
+            repeat(3, 1fr);
     }
 
     .letter-card,
     .picture-card {
+
         min-height: 100px;
     }
 
     .letter {
+
         font-size: 45px;
     }
 
     .picture-card svg {
+
         width: 60px;
         height: 60px;
     }
@@ -384,105 +745,175 @@ h1 {
 
 <div class="game">
 
+<!-- SOUND -->
+
+<button
+ class="sound-btn"
+ id="soundBtn"
+ onclick="toggleSound()"
+ title="Sound">
+
+```
+🔊
+```
+
+</button>
+
 <header>
-    <h1>🌈 A-Z MATCHING GAME 🌈</h1>
-    <div class="subtitle">
-        Match the letter with the correct picture!
-    </div>
+
+```
+<h1>
+    🌈 A-Z MATCHING GAME 🌈
+</h1>
+
+<div class="subtitle">
+    Match the letter with the correct picture!
+</div>
+```
+
 </header>
+
+<!-- SCORE -->
 
 <div class="topbar">
 
 ```
 <div class="info score">
-    ⭐ Score: <span id="score">0</span>
+    ⭐ Score:
+    <span id="score">0</span>
 </div>
 
 <div class="info matches">
-    🧩 Matches: <span id="matchCount">0</span> / 26
+    🧩 Matches:
+    <span id="matchCount">0</span>
+    / 26
 </div>
 
 <div class="info progress">
-    🎯 Progress: <span id="progress">0%</span>
+    🎯 Progress:
+    <span id="progress">0%</span>
 </div>
 ```
 
 </div>
 
 <div class="instructions">
-    👆 Click a letter, then click its matching picture.
+
+```
+👆 Click a letter,
+then click its matching picture.
+```
+
 </div>
 
-<div class="selected-info" id="selectedInfo">
-    Choose a letter! 🔤
+<div
+    class="selected-info"
+    id="selectedInfo">
+
+```
+Choose a letter! 🔤
+```
+
 </div>
 
 <div id="gameArea">
 
 <div class="matching-area">
 
-<!-- =========================
-     LETTER COLUMN
-========================= -->
+<!-- LETTERS -->
 
 <div>
 
 ```
 <div class="column-title">
+
     🔤 LETTERS
+
 </div>
 
-<div class="cards" id="letterCards"></div>
+<div
+    class="cards"
+    id="letterCards">
+
+</div>
 ```
 
 </div>
 
-<!-- =========================
-     PICTURE COLUMN
-========================= -->
+<!-- PICTURES -->
 
 <div>
 
 ```
 <div class="column-title">
+
     🖼️ PICTURES
+
 </div>
 
-<div class="cards" id="pictureCards"></div>
+<div
+    class="cards"
+    id="pictureCards">
+
+</div>
 ```
 
 </div>
 
 </div>
 
-<div class="message" id="message"></div>
+<div
+    class="message"
+    id="message">
 
-<button class="reset-btn" onclick="restartGame()">
-    🔄 Restart Game
+</div>
+
+<button
+ class="reset-btn"
+ onclick="restartGame()">
+
+```
+🔄 Restart Game
+```
+
 </button>
 
 </div>
 
-<!-- =========================
-     WIN SCREEN
-========================= -->
+<!-- WIN SCREEN -->
 
-<div class="win-screen" id="winScreen">
+<div
+    class="win-screen"
+    id="winScreen">
 
 ```
 <div class="trophy">
     🏆
 </div>
 
-<h2>AMAZING! 🎉</h2>
+<h2>
+    AMAZING! 🎉
+</h2>
 
 <div class="final-score">
-    You matched all A-Z! ⭐<br>
-    Score: <strong><span id="finalScore">0</span></strong>
+
+    You matched all A-Z! ⭐
+
+    <br>
+
+    Score:
+    <strong>
+        <span id="finalScore">0</span>
+    </strong>
+
 </div>
 
-<button class="reset-btn" onclick="restartGame()">
+<button
+    class="reset-btn"
+    onclick="restartGame()">
+
     🔄 Play Again
+
 </button>
 ```
 
@@ -492,9 +923,9 @@ h1 {
 
 <script>
 
-/* =========================================================
+/* ==========================================================
    A-Z DATA
-========================================================= */
+========================================================== */
 
 const items = [
 
@@ -528,417 +959,858 @@ const items = [
 ];
 
 
-/* =========================================================
+/* ==========================================================
    GAME VARIABLES
-========================================================= */
+========================================================== */
 
 let selectedLetter = null;
+
 let score = 0;
+
 let matchCount = 0;
 
+let soundOn = true;
 
-/* =========================================================
-   SVG PICTURES
-========================================================= */
+
+/* ==========================================================
+   SOUND TOGGLE
+========================================================== */
+
+function toggleSound() {
+
+    soundOn = !soundOn;
+
+    const button =
+        document.getElementById("soundBtn");
+
+    button.textContent =
+        soundOn ? "🔊" : "🔇";
+
+    if (soundOn) {
+
+        speak("Sound on");
+
+    }
+
+}
+
+
+/* ==========================================================
+   SPEECH
+========================================================== */
+
+function speak(text) {
+
+    if (!soundOn) return;
+
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const voice =
+        new SpeechSynthesisUtterance(text);
+
+    voice.lang = "en-US";
+
+    voice.rate = 0.75;
+
+    voice.pitch = 1.15;
+
+    window.speechSynthesis.speak(voice);
+
+}
+
+
+/* ==========================================================
+   SHUFFLE
+========================================================== */
+
+function shuffle(array) {
+
+    return array.sort(
+        () => Math.random() - 0.5
+    );
+
+}
+
+
+/* ==========================================================
+   SVG ILLUSTRATIONS
+========================================================== */
 
 function svgFor(word) {
 
     const shadow = `
-        <ellipse cx="60" cy="108" rx="32" ry="5"
-        fill="#000" opacity=".08"/>
+        <ellipse
+            cx="60"
+            cy="108"
+            rx="32"
+            ry="5"
+            fill="#000"
+            opacity=".08"/>
     `;
 
     switch(word) {
 
         case "Apple":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M60 29 Q58 15 68 8"
-                      stroke="#5b9d4a"
-                      stroke-width="7"
-                      fill="none"
-                      stroke-linecap="round"/>
-                <ellipse cx="77" cy="15"
-                         rx="14" ry="7"
-                         fill="#79c95b"
-                         transform="rotate(-25 77 15)"/>
-                <path d="M60 34
-                         C25 20 18 53 27 79
-                         C35 104 56 108 60 108
-                         C64 108 86 104 94 79
-                         C102 53 95 20 60 34Z"
-                      fill="#ff5d65"/>
-                <path d="M40 49 Q47 42 53 44"
-                      stroke="#ff9a9f"
-                      stroke-width="6"
-                      fill="none"
-                      stroke-linecap="round"/>
+
+                <path
+                    d="M60 29 Q58 15 68 8"
+                    stroke="#5b9d4a"
+                    stroke-width="7"
+                    fill="none"
+                    stroke-linecap="round"/>
+
+                <ellipse
+                    cx="77"
+                    cy="15"
+                    rx="14"
+                    ry="7"
+                    fill="#79c95b"
+                    transform="rotate(-25 77 15)"/>
+
+                <path
+                    d="M60 34
+                       C25 20 18 53 27 79
+                       C35 104 56 108 60 108
+                       C64 108 86 104 94 79
+                       C102 53 95 20 60 34Z"
+                    fill="#ff5d65"/>
+
+                <path
+                    d="M40 49 Q47 42 53 44"
+                    stroke="#ff9a9f"
+                    stroke-width="6"
+                    fill="none"
+                    stroke-linecap="round"/>
+
             </svg>`;
 
         case "Banana":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M27 29
-                         Q40 91 88 95
-                         Q104 95 103 80
-                         Q76 83 57 63
-                         Q44 49 42 25Z"
-                      fill="#ffd83d"/>
-                <path d="M42 29 Q43 78 91 86"
-                      stroke="#f2b900"
-                      stroke-width="6"
-                      fill="none"/>
-                <circle cx="29" cy="27" r="6" fill="#8b6b2c"/>
-                <circle cx="99" cy="80" r="6" fill="#8b6b2c"/>
+
+                <path
+                    d="M27 29
+                       Q40 91 88 95
+                       Q104 95 103 80
+                       Q76 83 57 63
+                       Q44 49 42 25Z"
+                    fill="#ffd83d"/>
+
+                <path
+                    d="M42 29 Q43 78 91 86"
+                    stroke="#f2b900"
+                    stroke-width="6"
+                    fill="none"/>
+
+                <circle
+                    cx="29"
+                    cy="27"
+                    r="6"
+                    fill="#8b6b2c"/>
+
+                <circle
+                    cx="99"
+                    cy="80"
+                    r="6"
+                    fill="#8b6b2c"/>
+
             </svg>`;
 
         case "Cat":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M29 42 L28 17 L47 31
-                         Q60 25 73 31
-                         L92 17 L91 48
-                         Q98 79 60 91
-                         Q22 79 29 42Z"
-                      fill="#f4a261"/>
-                <circle cx="45" cy="53" r="5"/>
-                <circle cx="75" cy="53" r="5"/>
-                <path d="M55 63 Q60 68 65 63"
-                      stroke="#333"
-                      stroke-width="4"
-                      fill="none"/>
-                <path d="M38 64 L20 61
-                         M38 70 L19 72
-                         M82 64 L100 61
-                         M82 70 L101 72"
-                      stroke="#555"
-                      stroke-width="2"/>
+
+                <path
+                    d="M29 42
+                       L28 17
+                       L47 31
+                       Q60 25 73 31
+                       L92 17
+                       L91 48
+                       Q98 79 60 91
+                       Q22 79 29 42Z"
+                    fill="#f4a261"/>
+
+                <circle
+                    cx="45"
+                    cy="53"
+                    r="5"/>
+
+                <circle
+                    cx="75"
+                    cy="53"
+                    r="5"/>
+
+                <path
+                    d="M55 63 Q60 68 65 63"
+                    stroke="#333"
+                    stroke-width="4"
+                    fill="none"/>
+
+                <path
+                    d="M38 64 L20 61
+                       M38 70 L19 72
+                       M82 64 L100 61
+                       M82 70 L101 72"
+                    stroke="#555"
+                    stroke-width="2"/>
+
             </svg>`;
 
         case "Dog":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M28 40
-                         Q12 25 22 15
-                         Q39 14 43 38Z"
-                      fill="#9a6b45"/>
-                <path d="M92 40
-                         Q108 25 98 15
-                         Q81 14 77 38Z"
-                      fill="#9a6b45"/>
-                <circle cx="60" cy="58" r="34"
-                        fill="#d89b62"/>
-                <circle cx="47" cy="53" r="5"/>
-                <circle cx="73" cy="53" r="5"/>
-                <ellipse cx="60" cy="68"
-                         rx="9" ry="7"
-                         fill="#333"/>
-                <path d="M53 77 Q60 84 67 77"
-                      stroke="#333"
-                      stroke-width="4"
-                      fill="none"/>
+
+                <path
+                    d="M28 40
+                       Q12 25 22 15
+                       Q39 14 43 38Z"
+                    fill="#9a6b45"/>
+
+                <path
+                    d="M92 40
+                       Q108 25 98 15
+                       Q81 14 77 38Z"
+                    fill="#9a6b45"/>
+
+                <circle
+                    cx="60"
+                    cy="58"
+                    r="34"
+                    fill="#d89b62"/>
+
+                <circle
+                    cx="47"
+                    cy="53"
+                    r="5"/>
+
+                <circle
+                    cx="73"
+                    cy="53"
+                    r="5"/>
+
+                <ellipse
+                    cx="60"
+                    cy="68"
+                    rx="9"
+                    ry="7"
+                    fill="#333"/>
+
+                <path
+                    d="M53 77 Q60 84 67 77"
+                    stroke="#333"
+                    stroke-width="4"
+                    fill="none"/>
+
             </svg>`;
 
         case "Elephant":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="57" r="38"
-                        fill="#9bb7c7"/>
-                <circle cx="24" cy="60" r="19"
-                        fill="#9bb7c7"/>
-                <circle cx="96" cy="60" r="19"
-                        fill="#9bb7c7"/>
-                <path d="M60 64
-                         Q52 88 60 99
-                         Q68 88 60 64"
-                      fill="#829eaf"/>
-                <circle cx="47" cy="52" r="4"/>
-                <circle cx="73" cy="52" r="4"/>
+
+                <circle
+                    cx="60"
+                    cy="57"
+                    r="38"
+                    fill="#9bb7c7"/>
+
+                <circle
+                    cx="24"
+                    cy="60"
+                    r="19"
+                    fill="#9bb7c7"/>
+
+                <circle
+                    cx="96"
+                    cy="60"
+                    r="19"
+                    fill="#9bb7c7"/>
+
+                <path
+                    d="M60 64
+                       Q52 88 60 99
+                       Q68 88 60 64"
+                    fill="#829eaf"/>
+
+                <circle
+                    cx="47"
+                    cy="52"
+                    r="4"/>
+
+                <circle
+                    cx="73"
+                    cy="52"
+                    r="4"/>
+
             </svg>`;
 
         case "Fish":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M85 60 L108 38 L108 82Z"
-                      fill="#ff9f68"/>
-                <ellipse cx="62" cy="60"
-                         rx="42" ry="30"
-                         fill="#59c3e6"/>
-                <circle cx="45" cy="52" r="6"
-                        fill="white"/>
-                <circle cx="45" cy="52" r="3"/>
-                <path d="M62 36 Q77 60 62 84"
-                      stroke="#2da5c9"
-                      stroke-width="5"
-                      fill="none"/>
+
+                <path
+                    d="M85 60 L108 38 L108 82Z"
+                    fill="#ff9f68"/>
+
+                <ellipse
+                    cx="62"
+                    cy="60"
+                    rx="42"
+                    ry="30"
+                    fill="#59c3e6"/>
+
+                <circle
+                    cx="45"
+                    cy="52"
+                    r="6"
+                    fill="white"/>
+
+                <circle
+                    cx="45"
+                    cy="52"
+                    r="3"/>
+
+                <path
+                    d="M62 36 Q77 60 62 84"
+                    stroke="#2da5c9"
+                    stroke-width="5"
+                    fill="none"/>
+
             </svg>`;
 
         case "Giraffe":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M43 98
-                         L45 40
-                         Q43 25 54 17
-                         L67 22
-                         Q74 30 67 43
-                         L70 98Z"
-                      fill="#f6c95f"/>
-                <circle cx="58" cy="25" r="17"
-                        fill="#f6c95f"/>
-                <circle cx="52" cy="23" r="4"/>
-                <circle cx="65" cy="27" r="4"/>
-                <circle cx="48" cy="45" r="5"
-                        fill="#a76b3c"/>
-                <circle cx="61" cy="62" r="5"
-                        fill="#a76b3c"/>
-                <circle cx="50" cy="82" r="5"
-                        fill="#a76b3c"/>
+
+                <path
+                    d="M43 98
+                       L45 40
+                       Q43 25 54 17
+                       L67 22
+                       Q74 30 67 43
+                       L70 98Z"
+                    fill="#f6c95f"/>
+
+                <circle
+                    cx="58"
+                    cy="25"
+                    r="17"
+                    fill="#f6c95f"/>
+
+                <circle
+                    cx="52"
+                    cy="23"
+                    r="4"/>
+
+                <circle
+                    cx="65"
+                    cy="27"
+                    r="4"/>
+
+                <circle
+                    cx="48"
+                    cy="45"
+                    r="5"
+                    fill="#a76b3c"/>
+
+                <circle
+                    cx="61"
+                    cy="62"
+                    r="5"
+                    fill="#a76b3c"/>
+
+                <circle
+                    cx="50"
+                    cy="82"
+                    r="5"
+                    fill="#a76b3c"/>
+
             </svg>`;
 
         case "House":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M18 57 L60 20 L102 57Z"
-                      fill="#ff8585"/>
-                <rect x="27" y="54"
-                      width="66" height="47"
-                      rx="4"
-                      fill="#ffd66b"/>
-                <rect x="51" y="72"
-                      width="18" height="29"
-                      fill="#8d6bb3"/>
-                <rect x="35" y="65"
-                      width="13" height="13"
-                      fill="#79cfee"/>
-                <rect x="72" y="65"
-                      width="13" height="13"
-                      fill="#79cfee"/>
+
+                <path
+                    d="M18 57 L60 20 L102 57Z"
+                    fill="#ff8585"/>
+
+                <rect
+                    x="27"
+                    y="54"
+                    width="66"
+                    height="47"
+                    rx="4"
+                    fill="#ffd66b"/>
+
+                <rect
+                    x="51"
+                    y="72"
+                    width="18"
+                    height="29"
+                    fill="#8d6bb3"/>
+
+                <rect
+                    x="35"
+                    y="65"
+                    width="13"
+                    height="13"
+                    fill="#79cfee"/>
+
+                <rect
+                    x="72"
+                    y="65"
+                    width="13"
+                    height="13"
+                    fill="#79cfee"/>
+
             </svg>`;
 
         case "Ice Cream":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M40 54 L60 104 L80 54Z"
-                      fill="#d99250"/>
-                <path d="M37 55
-                         Q32 40 45 35
-                         Q40 20 57 22
-                         Q67 8 78 22
-                         Q94 20 88 37
-                         Q98 45 82 55Z"
-                      fill="#ff9ac2"/>
-                <circle cx="52" cy="40" r="4"
-                        fill="white"/>
-                <circle cx="70" cy="32" r="4"
-                        fill="white"/>
+
+                <path
+                    d="M40 54 L60 104 L80 54Z"
+                    fill="#d99250"/>
+
+                <path
+                    d="M37 55
+                       Q32 40 45 35
+                       Q40 20 57 22
+                       Q67 8 78 22
+                       Q94 20 88 37
+                       Q98 45 82 55Z"
+                    fill="#ff9ac2"/>
+
+                <circle
+                    cx="52"
+                    cy="40"
+                    r="4"
+                    fill="white"/>
+
+                <circle
+                    cx="70"
+                    cy="32"
+                    r="4"
+                    fill="white"/>
+
             </svg>`;
 
         case "Juice":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M35 35 L85 35
-                         L80 98
-                         Q60 104 40 98Z"
-                      fill="#ffad42"/>
-                <rect x="42" y="45"
-                      width="36"
-                      height="9"
-                      rx="4"
-                      fill="white"
-                      opacity=".5"/>
-                <path d="M67 35
-                         Q67 15 82 8"
-                      stroke="#8b5a35"
-                      stroke-width="5"
-                      fill="none"/>
+
+                <path
+                    d="M35 35
+                       L85 35
+                       L80 98
+                       Q60 104 40 98Z"
+                    fill="#ffad42"/>
+
+                <rect
+                    x="42"
+                    y="45"
+                    width="36"
+                    height="9"
+                    rx="4"
+                    fill="white"
+                    opacity=".5"/>
+
+                <path
+                    d="M67 35
+                       Q67 15 82 8"
+                    stroke="#8b5a35"
+                    stroke-width="5"
+                    fill="none"/>
+
             </svg>`;
 
         case "Kite":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M60 12
-                         L94 58
-                         L60 91
-                         L27 58Z"
-                      fill="#ff6f91"/>
-                <path d="M60 12 L60 91
-                         M27 58 L94 58"
-                      stroke="white"
-                      stroke-width="4"/>
-                <path d="M60 91
-                         Q73 99 65 108
-                         Q58 101 51 107"
-                      stroke="#7c68c8"
-                      stroke-width="3"
-                      fill="none"/>
+
+                <path
+                    d="M60 12
+                       L94 58
+                       L60 91
+                       L27 58Z"
+                    fill="#ff6f91"/>
+
+                <path
+                    d="M60 12
+                       L60 91
+                       M27 58
+                       L94 58"
+                    stroke="white"
+                    stroke-width="4"/>
+
+                <path
+                    d="M60 91
+                       Q73 99 65 108
+                       Q58 101 51 107"
+                    stroke="#7c68c8"
+                    stroke-width="3"
+                    fill="none"/>
+
             </svg>`;
 
         case "Lion":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="59" r="43"
-                        fill="#d88a38"/>
-                <circle cx="60" cy="59" r="31"
-                        fill="#f5c66a"/>
-                <circle cx="48" cy="54" r="5"/>
-                <circle cx="72" cy="54" r="5"/>
-                <ellipse cx="60" cy="67"
-                         rx="8" ry="6"/>
-                <path d="M53 75 Q60 81 67 75"
-                      stroke="#333"
-                      stroke-width="3"
-                      fill="none"/>
+
+                <circle
+                    cx="60"
+                    cy="59"
+                    r="43"
+                    fill="#d88a38"/>
+
+                <circle
+                    cx="60"
+                    cy="59"
+                    r="31"
+                    fill="#f5c66a"/>
+
+                <circle
+                    cx="48"
+                    cy="54"
+                    r="5"/>
+
+                <circle
+                    cx="72"
+                    cy="54"
+                    r="5"/>
+
+                <ellipse
+                    cx="60"
+                    cy="67"
+                    rx="8"
+                    ry="6"/>
+
+                <path
+                    d="M53 75 Q60 81 67 75"
+                    stroke="#333"
+                    stroke-width="3"
+                    fill="none"/>
+
             </svg>`;
 
         case "Monkey":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="59" r="35"
-                        fill="#9b633d"/>
-                <circle cx="25" cy="57" r="15"
-                        fill="#9b633d"/>
-                <circle cx="95" cy="57" r="15"
-                        fill="#9b633d"/>
-                <ellipse cx="60" cy="68"
-                         rx="24" ry="19"
-                         fill="#dca66f"/>
-                <circle cx="48" cy="55" r="5"/>
-                <circle cx="72" cy="55" r="5"/>
+
+                <circle
+                    cx="60"
+                    cy="59"
+                    r="35"
+                    fill="#9b633d"/>
+
+                <circle
+                    cx="25"
+                    cy="57"
+                    r="15"
+                    fill="#9b633d"/>
+
+                <circle
+                    cx="95"
+                    cy="57"
+                    r="15"
+                    fill="#9b633d"/>
+
+                <ellipse
+                    cx="60"
+                    cy="68"
+                    rx="24"
+                    ry="19"
+                    fill="#dca66f"/>
+
+                <circle
+                    cx="48"
+                    cy="55"
+                    r="5"/>
+
+                <circle
+                    cx="72"
+                    cy="55"
+                    r="5"/>
+
             </svg>`;
 
         case "Nut":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M60 20
-                         Q91 20 94 57
-                         Q96 92 60 102
-                         Q24 92 26 57
-                         Q29 20 60 20Z"
-                      fill="#b97a43"/>
-                <path d="M40 32
-                         Q60 45 80 32
-                         M33 52
-                         Q60 68 87 52
-                         M32 72
-                         Q60 88 88 72"
-                      stroke="#8e572e"
-                      stroke-width="5"
-                      fill="none"/>
+
+                <path
+                    d="M60 20
+                       Q91 20 94 57
+                       Q96 92 60 102
+                       Q24 92 26 57
+                       Q29 20 60 20Z"
+                    fill="#b97a43"/>
+
+                <path
+                    d="M40 32
+                       Q60 45 80 32
+                       M33 52
+                       Q60 68 87 52
+                       M32 72
+                       Q60 88 88 72"
+                    stroke="#8e572e"
+                    stroke-width="5"
+                    fill="none"/>
+
             </svg>`;
 
         case "Orange":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="61" r="38"
-                        fill="#ff9f2d"/>
-                <ellipse cx="74" cy="20"
-                         rx="15" ry="7"
-                         fill="#72b957"
-                         transform="rotate(-25 74 20)"/>
-                <circle cx="45" cy="48" r="3"
-                        fill="#f7bd58"/>
-                <circle cx="70" cy="72" r="3"
-                        fill="#f7bd58"/>
+
+                <circle
+                    cx="60"
+                    cy="61"
+                    r="38"
+                    fill="#ff9f2d"/>
+
+                <ellipse
+                    cx="74"
+                    cy="20"
+                    rx="15"
+                    ry="7"
+                    fill="#72b957"
+                    transform="rotate(-25 74 20)"/>
+
+                <circle
+                    cx="45"
+                    cy="48"
+                    r="3"
+                    fill="#f7bd58"/>
+
+                <circle
+                    cx="70"
+                    cy="72"
+                    r="3"
+                    fill="#f7bd58"/>
+
             </svg>`;
 
         case "Panda":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="58" r="39"
-                        fill="white"/>
-                <circle cx="31" cy="29" r="13"/>
-                <circle cx="89" cy="29" r="13"/>
-                <ellipse cx="44" cy="54"
-                         rx="9" ry="14"
-                         transform="rotate(35 44 54)"/>
-                <ellipse cx="76" cy="54"
-                         rx="9" ry="14"
-                         transform="rotate(-35 76 54)"/>
-                <circle cx="46" cy="54" r="3"
-                        fill="white"/>
-                <circle cx="74" cy="54" r="3"
-                        fill="white"/>
-                <ellipse cx="60" cy="69"
-                         rx="7" ry="5"/>
+
+                <circle
+                    cx="60"
+                    cy="58"
+                    r="39"
+                    fill="white"/>
+
+                <circle
+                    cx="31"
+                    cy="29"
+                    r="13"/>
+
+                <circle
+                    cx="89"
+                    cy="29"
+                    r="13"/>
+
+                <ellipse
+                    cx="44"
+                    cy="54"
+                    rx="9"
+                    ry="14"
+                    transform="rotate(35 44 54)"/>
+
+                <ellipse
+                    cx="76"
+                    cy="54"
+                    rx="9"
+                    ry="14"
+                    transform="rotate(-35 76 54)"/>
+
+                <circle
+                    cx="46"
+                    cy="54"
+                    r="3"
+                    fill="white"/>
+
+                <circle
+                    cx="74"
+                    cy="54"
+                    r="3"
+                    fill="white"/>
+
+                <ellipse
+                    cx="60"
+                    cy="69"
+                    rx="7"
+                    ry="5"/>
+
             </svg>`;
 
         case "Queen":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M30 35
-                         L42 15
-                         L60 32
-                         L78 15
-                         L90 35
-                         L84 48
-                         L36 48Z"
-                      fill="#ffd83d"
-                      stroke="#d49c00"
-                      stroke-width="3"/>
-                <circle cx="42" cy="22" r="4"
-                        fill="#ff6b8a"/>
-                <circle cx="60" cy="30" r="4"
-                        fill="#6dd5ed"/>
-                <circle cx="78" cy="22" r="4"
-                        fill="#ff6b8a"/>
-                <circle cx="60" cy="72" r="31"
-                        fill="#ffd6a5"/>
-                <circle cx="49" cy="70" r="4"/>
-                <circle cx="71" cy="70" r="4"/>
-                <path d="M49 82 Q60 91 71 82"
-                      stroke="#d86b7b"
-                      stroke-width="4"
-                      fill="none"/>
+
+                <path
+                    d="M30 35
+                       L42 15
+                       L60 32
+                       L78 15
+                       L90 35
+                       L84 48
+                       L36 48Z"
+                    fill="#ffd83d"
+                    stroke="#d49c00"
+                    stroke-width="3"/>
+
+                <circle
+                    cx="42"
+                    cy="22"
+                    r="4"
+                    fill="#ff6b8a"/>
+
+                <circle
+                    cx="60"
+                    cy="30"
+                    r="4"
+                    fill="#6dd5ed"/>
+
+                <circle
+                    cx="78"
+                    cy="22"
+                    r="4"
+                    fill="#ff6b8a"/>
+
+                <circle
+                    cx="60"
+                    cy="72"
+                    r="31"
+                    fill="#ffd6a5"/>
+
+                <circle
+                    cx="49"
+                    cy="70"
+                    r="4"/>
+
+                <circle
+                    cx="71"
+                    cy="70"
+                    r="4"/>
+
+                <path
+                    d="M49 82 Q60 91 71 82"
+                    stroke="#d86b7b"
+                    stroke-width="4"
+                    fill="none"/>
+
             </svg>`;
 
         case "Rainbow":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M15 90 Q60 20 105 90"
-                      stroke="#ff5d6c"
-                      stroke-width="14"
-                      fill="none"/>
-                <path d="M23 90 Q60 34 97 90"
-                      stroke="#ffc94d"
-                      stroke-width="14"
-                      fill="none"/>
-                <path d="M31 90 Q60 48 89 90"
-                      stroke="#6fd6a7"
-                      stroke-width="14"
-                      fill="none"/>
-                <path d="M39 90 Q60 61 81 90"
-                      stroke="#72b7ff"
-                      stroke-width="14"
-                      fill="none"/>
+
+                <path
+                    d="M15 90 Q60 20 105 90"
+                    stroke="#ff5d6c"
+                    stroke-width="14"
+                    fill="none"/>
+
+                <path
+                    d="M23 90 Q60 34 97 90"
+                    stroke="#ffc94d"
+                    stroke-width="14"
+                    fill="none"/>
+
+                <path
+                    d="M31 90 Q60 48 89 90"
+                    stroke="#6fd6a7"
+                    stroke-width="14"
+                    fill="none"/>
+
+                <path
+                    d="M39 90 Q60 61 81 90"
+                    stroke="#72b7ff"
+                    stroke-width="14"
+                    fill="none"/>
+
             </svg>`;
 
         case "Sun":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="60" r="30"
-                        fill="#ffd83d"/>
-                <g stroke="#ffb62e"
-                   stroke-width="7"
-                   stroke-linecap="round">
+
+                <circle
+                    cx="60"
+                    cy="60"
+                    r="30"
+                    fill="#ffd83d"/>
+
+                <g
+                    stroke="#ffb62e"
+                    stroke-width="7"
+                    stroke-linecap="round">
+
                     <path d="M60 15 V27"/>
                     <path d="M60 93 V105"/>
                     <path d="M15 60 H27"/>
@@ -947,208 +1819,306 @@ function svgFor(word) {
                     <path d="M83 83 L92 92"/>
                     <path d="M92 28 L83 37"/>
                     <path d="M37 83 L28 92"/>
+
                 </g>
-                <circle cx="49" cy="57" r="4"/>
-                <circle cx="71" cy="57" r="4"/>
-                <path d="M48 70 Q60 80 72 70"
-                      stroke="#d68d1f"
-                      stroke-width="4"
-                      fill="none"/>
+
+                <circle
+                    cx="49"
+                    cy="57"
+                    r="4"/>
+
+                <circle
+                    cx="71"
+                    cy="57"
+                    r="4"/>
+
+                <path
+                    d="M48 70 Q60 80 72 70"
+                    stroke="#d68d1f"
+                    stroke-width="4"
+                    fill="none"/>
+
             </svg>`;
 
         case "Tiger":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="59" r="39"
-                        fill="#ffae3d"/>
-                <path d="M38 33 L47 48
-                         M82 33 L73 48
-                         M34 57 L48 61
-                         M86 57 L72 61"
-                      stroke="#333"
-                      stroke-width="6"/>
-                <circle cx="47" cy="56" r="5"/>
-                <circle cx="73" cy="56" r="5"/>
-                <ellipse cx="60" cy="69"
-                         rx="8" ry="6"/>
-                <path d="M52 78 Q60 85 68 78"
-                      stroke="#333"
-                      stroke-width="4"
-                      fill="none"/>
+
+                <circle
+                    cx="60"
+                    cy="59"
+                    r="39"
+                    fill="#ffae3d"/>
+
+                <path
+                    d="M38 33 L47 48
+                       M82 33 L73 48
+                       M34 57 L48 61
+                       M86 57 L72 61"
+                    stroke="#333"
+                    stroke-width="6"/>
+
+                <circle
+                    cx="47"
+                    cy="56"
+                    r="5"/>
+
+                <circle
+                    cx="73"
+                    cy="56"
+                    r="5"/>
+
+                <ellipse
+                    cx="60"
+                    cy="69"
+                    rx="8"
+                    ry="6"/>
+
+                <path
+                    d="M52 78 Q60 85 68 78"
+                    stroke="#333"
+                    stroke-width="4"
+                    fill="none"/>
+
             </svg>`;
 
         case "Umbrella":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M20 55 Q60 17 100 55Z"
-                      fill="#ff7190"/>
-                <path d="M30 55 Q60 35 90 55"
-                      stroke="white"
-                      stroke-width="5"
-                      fill="none"/>
-                <path d="M60 55 V96
-                         Q60 108 72 104"
-                      stroke="#555"
-                      stroke-width="7"
-                      fill="none"
-                      stroke-linecap="round"/>
+
+                <path
+                    d="M20 55 Q60 17 100 55Z"
+                    fill="#ff7190"/>
+
+                <path
+                    d="M30 55 Q60 35 90 55"
+                    stroke="white"
+                    stroke-width="5"
+                    fill="none"/>
+
+                <path
+                    d="M60 55 V96
+                       Q60 108 72 104"
+                    stroke="#555"
+                    stroke-width="7"
+                    fill="none"
+                    stroke-linecap="round"/>
+
             </svg>`;
 
         case "Violin":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M52 30
-                         Q37 37 47 52
-                         Q32 70 48 84
-                         Q58 92 60 104
-                         Q62 92 72 84
-                         Q88 70 73 52
-                         Q83 37 68 30Z"
-                      fill="#a9623a"/>
-                <path d="M60 30 V104"
-                      stroke="#6f3d28"
-                      stroke-width="4"/>
-                <path d="M48 61 Q60 67 72 61"
-                      stroke="#6f3d28"
-                      stroke-width="3"
-                      fill="none"/>
-                <path d="M52 18 H68"
-                      stroke="#6f3d28"
-                      stroke-width="5"/>
+
+                <path
+                    d="M52 30
+                       Q37 37 47 52
+                       Q32 70 48 84
+                       Q58 92 60 104
+                       Q62 92 72 84
+                       Q88 70 73 52
+                       Q83 37 68 30Z"
+                    fill="#a9623a"/>
+
+                <path
+                    d="M60 30 V104"
+                    stroke="#6f3d28"
+                    stroke-width="4"/>
+
+                <path
+                    d="M48 61 Q60 67 72 61"
+                    stroke="#6f3d28"
+                    stroke-width="3"
+                    fill="none"/>
+
             </svg>`;
 
         case "Watermelon":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <path d="M18 45
-                         Q60 100 102 45Z"
-                      fill="#65c76d"/>
-                <path d="M25 47
-                         Q60 91 95 47Z"
-                      fill="#ff6868"/>
-                <circle cx="42" cy="59" r="3"/>
-                <circle cx="60" cy="72" r="3"/>
-                <circle cx="77" cy="59" r="3"/>
+
+                <path
+                    d="M18 45
+                       Q60 100 102 45Z"
+                    fill="#65c76d"/>
+
+                <path
+                    d="M25 47
+                       Q60 91 95 47Z"
+                    fill="#ff6868"/>
+
+                <circle
+                    cx="42"
+                    cy="59"
+                    r="3"/>
+
+                <circle
+                    cx="60"
+                    cy="72"
+                    r="3"/>
+
+                <circle
+                    cx="77"
+                    cy="59"
+                    r="3"/>
+
             </svg>`;
 
         case "Xylophone":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
+
                 <g transform="rotate(-5 60 65)">
-                    <rect x="20" y="35"
-                          width="75" height="10"
-                          rx="4"
-                          fill="#ff6b6b"/>
-                    <rect x="25" y="48"
-                          width="70" height="10"
-                          rx="4"
-                          fill="#ffd24d"/>
-                    <rect x="30" y="61"
-                          width="65" height="10"
-                          rx="4"
-                          fill="#67d6a0"/>
-                    <rect x="35" y="74"
-                          width="60" height="10"
-                          rx="4"
-                          fill="#65b8ed"/>
+
+                    <rect
+                        x="20"
+                        y="35"
+                        width="75"
+                        height="10"
+                        rx="4"
+                        fill="#ff6b6b"/>
+
+                    <rect
+                        x="25"
+                        y="48"
+                        width="70"
+                        height="10"
+                        rx="4"
+                        fill="#ffd24d"/>
+
+                    <rect
+                        x="30"
+                        y="61"
+                        width="65"
+                        height="10"
+                        rx="4"
+                        fill="#67d6a0"/>
+
+                    <rect
+                        x="35"
+                        y="74"
+                        width="60"
+                        height="10"
+                        rx="4"
+                        fill="#65b8ed"/>
+
                 </g>
-                <path d="M22 22 L45 92
-                         M92 22 L69 92"
-                      stroke="#9a6b45"
-                      stroke-width="6"
-                      stroke-linecap="round"/>
+
+                <path
+                    d="M22 22 L45 92
+                       M92 22 L69 92"
+                    stroke="#9a6b45"
+                    stroke-width="6"
+                    stroke-linecap="round"/>
+
             </svg>`;
 
         case "Yarn":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <circle cx="60" cy="63" r="37"
-                        fill="#c48cff"/>
-                <path d="M33 58
-                         Q60 35 87 58
-                         Q65 70 38 77
-                         Q60 91 88 70"
-                      stroke="#8b5ad6"
-                      stroke-width="5"
-                      fill="none"/>
-                <path d="M83 82
-                         Q100 94 106 107"
-                      stroke="#c48cff"
-                      stroke-width="5"
-                      fill="none"/>
+
+                <circle
+                    cx="60"
+                    cy="63"
+                    r="37"
+                    fill="#c48cff"/>
+
+                <path
+                    d="M33 58
+                       Q60 35 87 58
+                       Q65 70 38 77
+                       Q60 91 88 70"
+                    stroke="#8b5ad6"
+                    stroke-width="5"
+                    fill="none"/>
+
+                <path
+                    d="M83 82
+                       Q100 94 106 107"
+                    stroke="#c48cff"
+                    stroke-width="5"
+                    fill="none"/>
+
             </svg>`;
 
         case "Zebra":
+
             return `
             <svg viewBox="0 0 120 120">
+
                 ${shadow}
-                <ellipse cx="60" cy="62"
-                         rx="40" ry="34"
-                         fill="white"/>
-                <path d="M33 38 L45 52
-                         M46 31 L55 48
-                         M63 28 L64 49
-                         M79 32 L73 50
-                         M91 40 L81 55"
-                      stroke="#333"
-                      stroke-width="7"/>
-                <circle cx="47" cy="61" r="5"/>
-                <circle cx="73" cy="61" r="5"/>
-                <ellipse cx="60" cy="73"
-                         rx="8" ry="5"/>
+
+                <ellipse
+                    cx="60"
+                    cy="62"
+                    rx="40"
+                    ry="34"
+                    fill="white"/>
+
+                <path
+                    d="M33 38 L45 52
+                       M46 31 L55 48
+                       M63 28 L64 49
+                       M79 32 L73 50
+                       M91 40 L81 55"
+                    stroke="#333"
+                    stroke-width="7"/>
+
+                <circle
+                    cx="47"
+                    cy="61"
+                    r="5"/>
+
+                <circle
+                    cx="73"
+                    cy="61"
+                    r="5"/>
+
+                <ellipse
+                    cx="60"
+                    cy="73"
+                    rx="8"
+                    ry="5"/>
+
             </svg>`;
 
         default:
+
             return `
             <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60"
-                        r="40"
-                        fill="#ddd"/>
+
+                <circle
+                    cx="60"
+                    cy="60"
+                    r="40"
+                    fill="#ddd"/>
+
             </svg>`;
     }
 }
 
 
-/* =========================================================
-   SPEECH
-========================================================= */
-
-function speak(text) {
-
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const voice = new SpeechSynthesisUtterance(text);
-
-    voice.lang = "en-US";
-    voice.rate = 0.75;
-    voice.pitch = 1.15;
-
-    window.speechSynthesis.speak(voice);
-}
-
-
-/* =========================================================
-   SHUFFLE
-========================================================= */
-
-function shuffle(array) {
-
-    return array.sort(() => Math.random() - 0.5);
-
-}
-
-
-/* =========================================================
+/* ==========================================================
    CREATE LETTER CARDS
-========================================================= */
+========================================================== */
 
 function createLetterCards() {
 
@@ -1162,9 +2132,11 @@ function createLetterCards() {
         const card =
             document.createElement("button");
 
-        card.className = "letter-card";
+        card.className =
+            "letter-card";
 
-        card.dataset.letter = item.letter;
+        card.dataset.letter =
+            item.letter;
 
         card.innerHTML = `
             <div class="letter">
@@ -1172,11 +2144,17 @@ function createLetterCards() {
             </div>
         `;
 
-        card.addEventListener("click", () => {
+        card.addEventListener(
+            "click",
+            () => {
 
-            selectLetter(item.letter, card);
+                selectLetter(
+                    item.letter,
+                    card
+                );
 
-        });
+            }
+        );
 
         container.appendChild(card);
 
@@ -1185,9 +2163,9 @@ function createLetterCards() {
 }
 
 
-/* =========================================================
+/* ==========================================================
    CREATE PICTURE CARDS
-========================================================= */
+========================================================== */
 
 function createPictureCards() {
 
@@ -1204,23 +2182,36 @@ function createPictureCards() {
         const card =
             document.createElement("button");
 
-        card.className = "picture-card";
+        card.className =
+            "picture-card";
 
-        card.dataset.word = item.word;
-        card.dataset.letter = item.letter;
+        card.dataset.word =
+            item.word;
+
+        card.dataset.letter =
+            item.letter;
 
         card.innerHTML = `
+
             ${svgFor(item.word)}
+
             <div class="word">
                 ${item.word}
             </div>
+
         `;
 
-        card.addEventListener("click", () => {
+        card.addEventListener(
+            "click",
+            () => {
 
-            selectPicture(item, card);
+                selectPicture(
+                    item,
+                    card
+                );
 
-        });
+            }
+        );
 
         container.appendChild(card);
 
@@ -1229,76 +2220,116 @@ function createPictureCards() {
 }
 
 
-/* =========================================================
+/* ==========================================================
    SELECT LETTER
-========================================================= */
+========================================================== */
 
-function selectLetter(letter, card) {
+function selectLetter(
+    letter,
+    card
+) {
 
-    if (card.classList.contains("matched")) return;
+    if (
+        card.classList.contains(
+            "matched"
+        )
+    ) {
+
+        return;
+    }
 
     document
-        .querySelectorAll(".letter-card")
-        .forEach(c => c.classList.remove("selected"));
+        .querySelectorAll(
+            ".letter-card"
+        )
+        .forEach(c =>
+            c.classList.remove(
+                "selected"
+            )
+        );
 
-    card.classList.add("selected");
+    card.classList.add(
+        "selected"
+    );
 
-    selectedLetter = letter;
+    selectedLetter =
+        letter;
 
-    const item =
-        items.find(x => x.letter === letter);
+    document
+        .getElementById(
+            "selectedInfo"
+        )
+        .innerHTML =
+        `🔤 You chose
+        <strong>${letter}</strong>
+        — find the matching picture! 🖼️`;
 
-    document.getElementById("selectedInfo").innerHTML =
-        `🔤 You chose <strong>${letter}</strong> — now find the picture! 🖼️`;
-
-    document.getElementById("message").textContent = "";
+    document
+        .getElementById(
+            "message"
+        )
+        .textContent = "";
 
     speak(letter);
 
 }
 
 
-/* =========================================================
+/* ==========================================================
    SELECT PICTURE
-========================================================= */
+========================================================== */
 
-function selectPicture(item, card) {
+function selectPicture(
+    item,
+    card
+) {
 
     if (!selectedLetter) {
 
-        document.getElementById("message").textContent =
+        document
+            .getElementById(
+                "message"
+            )
+            .textContent =
             "👆 Choose a letter first!";
 
         return;
-
     }
 
-    if (card.classList.contains("matched")) return;
+    if (
+        card.classList.contains(
+            "matched"
+        )
+    ) {
 
-    if (item.letter === selectedLetter) {
+        return;
+    }
 
-        /* CORRECT */
 
-        card.classList.add("match-success");
+    /* ============================
+       CORRECT
+    ============================ */
+
+    if (
+        item.letter ===
+        selectedLetter
+    ) {
+
+        card.classList.add(
+            "match-success"
+        );
 
         const letterCard =
             document.querySelector(
                 `.letter-card[data-letter="${selectedLetter}"]`
             );
 
-        letterCard.classList.add("match-success");
+        letterCard.classList.add(
+            "match-success"
+        );
 
-        setTimeout(() => {
 
-            card.classList.remove("match-success");
-
-            letterCard.classList.remove("match-success");
-
-            card.classList.add("matched");
-
-            letterCard.classList.add("matched");
-
-        }, 500);
+        /* ADD SCORE */
 
         score += 10;
 
@@ -1306,8 +2337,28 @@ function selectPicture(item, card) {
 
         updateScore();
 
-        document.getElementById("message").innerHTML =
-            `🎉 Great! <strong>${item.letter}</strong> is for <strong>${item.word}</strong>! ⭐`;
+
+        /* STAR */
+
+        createStar();
+
+
+        /* MESSAGE */
+
+        document
+            .getElementById(
+                "message"
+            )
+            .innerHTML =
+
+            `🎉 Great!
+            <strong>${item.letter}</strong>
+            is for
+            <strong>${item.word}</strong>!
+            ⭐`;
+
+
+        /* VOICE */
 
         speak(
             item.letter +
@@ -1315,83 +2366,303 @@ function selectPicture(item, card) {
             item.word
         );
 
-        selectedLetter = null;
+
+        /* MARK MATCHED */
+
+        setTimeout(
+            () => {
+
+                card.classList.remove(
+                    "match-success"
+                );
+
+                letterCard.classList.remove(
+                    "match-success"
+                );
+
+                card.classList.add(
+                    "matched"
+                );
+
+                letterCard.classList.add(
+                    "matched"
+                );
+
+            },
+            500
+        );
+
+
+        selectedLetter =
+            null;
+
 
         document
-            .querySelectorAll(".letter-card")
+            .querySelectorAll(
+                ".letter-card"
+            )
             .forEach(c =>
-                c.classList.remove("selected")
+                c.classList.remove(
+                    "selected"
+                )
             );
 
-        if (matchCount === items.length) {
 
-            setTimeout(showWinScreen, 800);
+        /* CHECK COMPLETE */
+
+        if (
+            matchCount ===
+            items.length
+        ) {
+
+            setTimeout(
+                showWinScreen,
+                900
+            );
 
         }
 
-    } else {
+    }
 
-        /* WRONG */
 
-        card.classList.add("match-wrong");
+    /* ============================
+       WRONG
+    ============================ */
 
-        setTimeout(() => {
+    else {
 
-            card.classList.remove("match-wrong");
+        card.classList.add(
+            "match-wrong"
+        );
 
-        }, 500);
+        setTimeout(
+            () => {
 
-        score = Math.max(0, score - 2);
+                card.classList.remove(
+                    "match-wrong"
+                );
+
+            },
+            500
+        );
+
+
+        score =
+            Math.max(
+                0,
+                score - 2
+            );
 
         updateScore();
 
-        document.getElementById("message").textContent =
+
+        document
+            .getElementById(
+                "message"
+            )
+            .textContent =
             "💡 Not quite! Try another picture.";
 
-        speak("Try again");
+
+        speak(
+            "Try again"
+        );
 
     }
 
 }
 
 
-/* =========================================================
+/* ==========================================================
    UPDATE SCORE
-========================================================= */
+========================================================== */
 
 function updateScore() {
 
-    document.getElementById("score").textContent =
+    document
+        .getElementById(
+            "score"
+        )
+        .textContent =
         score;
 
-    document.getElementById("matchCount").textContent =
+
+    document
+        .getElementById(
+            "matchCount"
+        )
+        .textContent =
         matchCount;
+
 
     const percentage =
         Math.round(
-            (matchCount / items.length) * 100
+            (
+                matchCount /
+                items.length
+            ) * 100
         );
 
-    document.getElementById("progress").textContent =
+
+    document
+        .getElementById(
+            "progress"
+        )
+        .textContent =
         percentage + "%";
 
 }
 
 
-/* =========================================================
+/* ==========================================================
+   STAR ANIMATION
+========================================================== */
+
+function createStar() {
+
+    const star =
+        document.createElement(
+            "div"
+        );
+
+    star.className =
+        "star-popup";
+
+    star.textContent =
+        "⭐";
+
+    star.style.left =
+        (
+            40 +
+            Math.random() * 20
+        ) + "%";
+
+    star.style.top =
+        (
+            40 +
+            Math.random() * 20
+        ) + "%";
+
+    document.body.appendChild(
+        star
+    );
+
+    setTimeout(
+        () => {
+
+            star.remove();
+
+        },
+        1000
+    );
+
+}
+
+
+/* ==========================================================
+   CONFETTI
+========================================================== */
+
+function createConfetti() {
+
+    const symbols = [
+        "🎉",
+        "⭐",
+        "✨",
+        "🌈",
+        "💖"
+    ];
+
+    for (
+        let i = 0;
+        i < 60;
+        i++
+    ) {
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+        piece.className =
+            "confetti";
+
+        piece.textContent =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+        piece.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+        piece.style.animationDelay =
+            Math.random() *
+            1.2 +
+            "s";
+
+        piece.style.fontSize =
+            (
+                12 +
+                Math.random() * 15
+            ) +
+            "px";
+
+        document.body.appendChild(
+            piece
+        );
+
+
+        setTimeout(
+            () => {
+
+                piece.remove();
+
+            },
+            4000
+        );
+
+    }
+
+}
+
+
+/* ==========================================================
    WIN SCREEN
-========================================================= */
+========================================================== */
 
 function showWinScreen() {
 
-    document.getElementById("gameArea")
-        .style.display = "none";
+    document
+        .getElementById(
+            "gameArea"
+        )
+        .style.display =
+        "none";
 
-    document.getElementById("winScreen")
-        .style.display = "block";
 
-    document.getElementById("finalScore")
-        .textContent = score;
+    document
+        .getElementById(
+            "winScreen"
+        )
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "finalScore"
+        )
+        .textContent =
+        score;
+
+
+    createConfetti();
+
 
     speak(
         "Amazing! You matched all the letters from A to Z!"
@@ -1400,31 +2671,56 @@ function showWinScreen() {
 }
 
 
-/* =========================================================
-   RESTART GAME
-========================================================= */
+/* ==========================================================
+   RESTART
+========================================================== */
 
 function restartGame() {
 
-    selectedLetter = null;
+    selectedLetter =
+        null;
 
-    score = 0;
+    score =
+        0;
 
-    matchCount = 0;
+    matchCount =
+        0;
 
-    document.getElementById("gameArea")
-        .style.display = "block";
 
-    document.getElementById("winScreen")
-        .style.display = "none";
+    document
+        .getElementById(
+            "gameArea"
+        )
+        .style.display =
+        "block";
 
-    document.getElementById("selectedInfo").innerHTML =
+
+    document
+        .getElementById(
+            "winScreen"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "selectedInfo"
+        )
+        .innerHTML =
         "Choose a letter! 🔤";
 
-    document.getElementById("message").textContent =
+
+    document
+        .getElementById(
+            "message"
+        )
+        .textContent =
         "";
 
+
     updateScore();
+
 
     createLetterCards();
 
@@ -1433,9 +2729,9 @@ function restartGame() {
 }
 
 
-/* =========================================================
-   START GAME
-========================================================= */
+/* ==========================================================
+   START
+========================================================== */
 
 restartGame();
 
